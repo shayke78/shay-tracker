@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Shay Tracker</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#080810;color:#f0f0f0;font-family:'Courier New',monospace;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:72px}
+input,select,textarea{background:#0d0d18;border:1px solid #1a1a2a;border-radius:7px;color:#f0f0f0;font-size:13px;padding:8px 10px;outline:none;font-family:'Courier New',monospace;width:100%}
+button{cursor:pointer;font-family:'Courier New',monospace;border:none;border-radius:8px;transition:opacity 0.1s}
+button:active{opacity:0.7}
+.card{background:#0f0f1a;border:1px solid #1a1a2a;border-radius:10px;margin-bottom:8px}
+.orange{color:#ff6b35}.green{color:#00d68f}.muted{color:#555}.blue{color:#4facfe}
+.badge{display:inline-block;border-radius:20px;padding:4px 14px;font-size:11px;font-weight:bold}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#0f0f1a;border-top:1px solid #1a1a2a;display:flex;z-index:50}
+.nav button{flex:1;padding:12px 0;background:none;border:none;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#555}
+.nav button.active{color:#ff6b35}
+.nav .icon{font-size:20px}
+.screen{display:none;padding:12px 12px 0}.screen.active{display:block}
+.section-label{font-size:9px;color:#555;letter-spacing:2px;margin-bottom:7px;text-transform:uppercase}
+.chip{background:#1a1a2a;border:1px solid #1a1a2a;color:#555;border-radius:20px;padding:3px 10px;font-size:10px;cursor:pointer;white-space:nowrap}
+.chip.active{background:#ff6b35;border-color:#ff6b35;color:white}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#00d68f;color:#000;border-radius:20px;padding:7px 18px;font-size:12px;z-index:200;font-weight:bold;white-space:nowrap;display:none}
+.modal-overlay{position:fixed;inset:0;background:#000b;z-index:100;display:none;align-items:flex-end}
+.modal-overlay.open{display:flex}
+.modal{background:#0f0f1a;border-radius:16px 16px 0 0;padding:18px 14px;width:100%;max-width:480px;margin:0 auto;border:1px solid #1a1a2a;max-height:80vh;overflow-y:auto}
+.progress-bar{height:5px;background:#1a1a2a;border-radius:3px;overflow:hidden;margin-bottom:9px}
+.progress-fill{height:100%;border-radius:3px;transition:width 0.5s}
+.ring-wrap{position:relative}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.flex{display:flex}.gap8{gap:8px}.gap6{gap:6px}.jc-sb{justify-content:space-between}.ai-c{align-items:center}
+.w100{width:100%}.mt8{margin-top:8px}.mt6{margin-top:6px}.mb8{margin-bottom:8px}.mb6{margin-bottom:6px}
+.f1{flex:1}.f2{flex:2}
+.btn-orange{background:#ff6b35;color:white;padding:10px 0;font-size:13px;letter-spacing:1px}
+.btn-dark{background:#1a1a2a;color:#555;padding:10px 0;font-size:12px;border:1px solid #1a1a2a}
+.btn-outline-orange{background:#0f0f1a;border:2px solid #ff6b35;color:#ff6b35;padding:11px 0;font-size:13px;letter-spacing:2px}
+.header{background:linear-gradient(180deg,#0d0d1f 0%,#080810 100%);padding:18px 13px 13px;border-bottom:1px solid #1a1a2a;position:sticky;top:0;z-index:10}
+.core-banner{background:#16a08522;border:1px solid #16a085;border-radius:7px;margin:10px 0 6px;padding:5px 11px;font-size:9px;color:#1abc9c;text-align:center;letter-spacing:2px}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- SUMMARY MODAL -->
+<div class="modal-overlay" id="summaryModal" onclick="closeSummary(event)">
+  <div class="modal">
+    <div style="font-size:17px;color:#ff6b35;letter-spacing:2px;margin-bottom:11px;font-weight:bold">📋 סיכום לשליחה לשי</div>
+    <textarea id="summaryText" style="height:260px;resize:none;font-size:11px;line-height:1.7" readonly></textarea>
+    <div class="flex gap8 mt8">
+      <button class="btn-orange f2 w100" style="border-radius:8px" onclick="copySummary()" id="copyBtn">העתק ללוח</button>
+      <button class="btn-dark f1 w100" style="border-radius:8px" onclick="document.getElementById('summaryModal').classList.remove('open')">סגור</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header" id="mainHeader">
+  <div class="flex jc-sb ai-c mb8">
+    <div>
+      <div style="font-size:10px;color:#555;letter-spacing:1px" id="todayStr"></div>
+      <div style="font-size:24px;color:#ff6b35;font-weight:bold;letter-spacing:2px">שי אלקובי</div>
+      <div style="font-size:10px;color:#555">מאי–אוגוסט 2026</div>
+    </div>
+    <div class="ring-wrap">
+      <svg width="54" height="54" id="proteinRingSvg">
+        <circle cx="27" cy="27" r="22" fill="none" stroke="#1a1a2a" stroke-width="6"/>
+        <circle cx="27" cy="27" r="22" fill="none" stroke="#00d68f" stroke-width="6" stroke-linecap="round" id="proteinArc" style="stroke-dasharray:0 138.2;transition:stroke-dasharray 0.5s"/>
+      </svg>
+      <div class="ring-center"><span style="font-size:9px;color:#00d68f;font-weight:bold" id="proteinPct">0%</span></div>
+    </div>
+  </div>
+
+  <!-- Weight row -->
+  <div class="card flex ai-c gap8" style="padding:9px 11px;margin-bottom:9px">
+    <span style="font-size:16px">⚖️</span>
+    <div class="f1">
+      <div style="font-size:9px;color:#555">משקל בוקר</div>
+      <div style="font-size:15px;font-weight:bold" id="weightDisplay" class="muted">לא הוכנס עדיין</div>
+    </div>
+    <input type="number" step="0.1" placeholder="ק״ג" id="weightIn" style="width:65px;text-align:center;padding:5px 7px;font-size:12px" onkeydown="if(event.key==='Enter')saveWeight()">
+    <button class="btn-orange" style="padding:6px 11px;font-size:13px;border-radius:8px" onclick="saveWeight()">✓</button>
+  </div>
+
+  <!-- Cal bar -->
+  <div class="card" style="padding:11px 13px">
+    <div class="flex jc-sb mb6"><span style="font-size:11px;color:#555">קלוריות</span><span style="font-size:11px;color:#ff6b35;font-weight:bold" id="calDisplay">0 / 1900</span></div>
+    <div class="progress-bar"><div class="progress-fill" style="background:linear-gradient(90deg,#ff6b35,#ff9a6c)" id="calBar" style="width:0%"></div></div>
+    <div class="flex jc-sb" style="font-size:11px">
+      <div style="text-align:center"><div class="green" style="font-weight:bold" id="hProtein">0g</div><div class="muted" style="font-size:9px">חלבון</div></div>
+      <div style="text-align:center"><div class="blue" style="font-weight:bold" id="hCarbs">0g</div><div class="muted" style="font-size:9px">פחמ׳</div></div>
+      <div style="text-align:center"><div style="color:#f39c12;font-weight:bold" id="hFat">0g</div><div class="muted" style="font-size:9px">שומן</div></div>
+      <div style="text-align:center"><div class="muted" style="font-weight:bold" id="hLeft">1900</div><div class="muted" style="font-size:9px">נותר</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- HOME SCREEN -->
+<div class="screen active" id="screen-home">
+  <!-- Workout card -->
+  <div class="card" style="padding:11px" id="workoutCard">
+    <div class="flex jc-sb ai-c">
+      <div>
+        <div style="font-size:9px;color:#555;margin-bottom:2px">אימון היום</div>
+        <div id="workoutStatus" style="font-size:12px;color:#555">לא התחלת אימון</div>
+      </div>
+      <div class="ring-wrap" id="workoutRingWrap" style="display:none">
+        <svg width="44" height="44">
+          <circle cx="22" cy="22" r="17" fill="none" stroke="#1a1a2a" stroke-width="5"/>
+          <circle cx="22" cy="22" r="17" fill="none" stroke="#ff6b35" stroke-width="5" stroke-linecap="round" id="workoutArc" style="stroke-dasharray:0 106.8;transition:stroke-dasharray 0.5s;transform:rotate(-90deg);transform-origin:center"/>
+        </svg>
+        <div class="ring-center"><span style="font-size:9px;font-weight:bold" id="workoutRingPct">0%</span></div>
+      </div>
+    </div>
+    <div class="flex gap8 mt8" id="workoutBtns">
+      <button class="btn-orange w100" style="border-radius:8px" onclick="goToWorkout()">התחל אימון</button>
+    </div>
+  </div>
+
+  <!-- Summary button -->
+  <button class="btn-outline-orange w100" style="border-radius:8px;margin-bottom:9px" onclick="openSummary()">📋 צור סיכום לשליחה לשי</button>
+
+  <!-- Quick meals -->
+  <div class="section-label">הוספה מהירה</div>
+  <div class="flex gap8 mb8" style="overflow-x:auto;padding-bottom:4px" id="quickMeals"></div>
+
+  <!-- Weight history -->
+  <div id="weightHistorySection" style="display:none">
+    <div class="section-label">היסטוריית משקל</div>
+    <div class="card" style="padding:9px 11px;margin-bottom:9px" id="weightHistoryList"></div>
+  </div>
+
+  <!-- Log -->
+  <div id="logSection">
+    <div class="section-label" id="logLabel"></div>
+    <div id="logList"></div>
+  </div>
+</div>
+
+<!-- FOOD SCREEN -->
+<div class="screen" id="screen-food">
+  <input placeholder="🔍 חיפוש מזון..." id="foodSearch" class="mb8" oninput="renderFoodList()">
+  <div class="flex gap6 mb8" style="overflow-x:auto;padding-bottom:4px" id="catChips"></div>
+  <div id="foodList"></div>
+  <!-- Add new food -->
+  <div class="card" style="padding:12px;margin-top:12px">
+    <div style="font-size:12px;color:#ff6b35;font-weight:bold;margin-bottom:9px;letter-spacing:1px">+ הוסף מזון חדש</div>
+    <input placeholder="שם המזון" id="nfName" class="mb6">
+    <div class="flex gap6 mb6">
+      <input type="number" placeholder="קלוריות" id="nfCal" style="flex:1">
+      <input type="number" placeholder="חלבון" id="nfProtein" style="flex:1">
+    </div>
+    <div class="flex gap6 mb6">
+      <input type="number" placeholder="פחמימות" id="nfCarbs" style="flex:1">
+      <input type="number" placeholder="שומן" id="nfFat" style="flex:1">
+    </div>
+    <select id="nfCat" class="mb8">
+      <option value="חלבון">חלבון</option><option value="חלב">חלב</option>
+      <option value="פחמימות">פחמימות</option><option value="ירקות">ירקות</option>
+      <option value="פירות">פירות</option><option value="אגוזים">אגוזים</option>
+      <option value="תיבול">תיבול</option><option value="שתייה">שתייה</option>
+      <option value="תוספים">תוספים</option><option value="אחר">אחר</option>
+    </select>
+    <button class="btn-orange w100" style="border-radius:8px" onclick="addNewFood()">הוסף למאגר</button>
+  </div>
+</div>
+
+<!-- WORKOUT SCREEN -->
+<div class="screen" id="screen-workout">
+  <!-- Pick -->
+  <div id="wPick">
+    <div style="font-size:9px;color:#555;letter-spacing:2px;margin-bottom:16px;text-align:center">בחר אימון להיום</div>
+    <div id="workoutPicker"></div>
+  </div>
+  <!-- Log -->
+  <div id="wLog" style="display:none">
+    <div style="background:linear-gradient(135deg,#0f0f1a,#0d0d1f);padding:13px 11px;border-bottom:2px solid #ff6b35;position:sticky;top:0;z-index:10;margin:-12px -12px 8px">
+      <div class="flex jc-sb ai-c mb8">
+        <div>
+          <div style="font-size:18px;font-weight:bold;letter-spacing:2px" id="wLogTitle"></div>
+          <div style="font-size:10px;color:#555" id="wLogSub"></div>
+        </div>
+        <div class="ring-wrap">
+          <svg width="44" height="44">
+            <circle cx="22" cy="22" r="17" fill="none" stroke="#1a1a2a" stroke-width="5"/>
+            <circle cx="22" cy="22" r="17" fill="none" stroke="#ff6b35" stroke-width="5" stroke-linecap="round" id="wLogArc" style="stroke-dasharray:0 106.8;transition:stroke-dasharray 0.3s;transform:rotate(-90deg);transform-origin:center"/>
+          </svg>
+          <div class="ring-center"><span style="font-size:9px;font-weight:bold;color:#ff6b35" id="wLogPct">0%</span></div>
+        </div>
+      </div>
+      <div class="progress-bar" style="margin-bottom:0"><div class="progress-fill" id="wLogBar" style="width:0%"></div></div>
+    </div>
+    <div id="wExercises"></div>
+    <button class="btn-orange w100 mt8" style="border-radius:8px" onclick="showWSum()">סיים וראה סיכום →</button>
+  </div>
+  <!-- Summary -->
+  <div id="wSum" style="display:none">
+    <div style="background:linear-gradient(135deg,#0f0f1a,#0d0d1f);padding:16px 11px;border-bottom:2px solid #ff6b35;text-align:center;margin:-12px -12px 9px">
+      <div style="font-size:24px;font-weight:bold;letter-spacing:3px" id="wSumTitle"></div>
+      <div style="font-size:10px;color:#555" id="wSumSub"></div>
+      <div class="badge mt6" style="background:#ff6b3522;border:1px solid #ff6b35;color:#ff6b35" id="wSumBadge"></div>
+    </div>
+    <div id="wSumList"></div>
+    <button class="btn-orange w100 mt8" style="border-radius:8px" onclick="backToWLog()">← חזור</button>
+    <button class="btn-dark w100 mt6" style="border-radius:8px" onclick="endWorkout()">סיים אימון</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button onclick="switchTab('home')" id="nav-home" class="active"><span class="icon">🏠</span>בית</button>
+  <button onclick="switchTab('food')" id="nav-food"><span class="icon">🍽️</span>מזון</button>
+  <button onclick="switchTab('workout')" id="nav-workout"><span class="icon">💪</span>אימון</button>
+</nav>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────
+const DAILY = { cal: 1900, protein: 160 };
+const CORE_IDS = ["Plank","Dead Bug","Hollow Body Hold"];
+const CAT_COLORS = {"חלבון":"#e74c3c","חלב":"#3498db","פחמימות":"#f39c12","ירקות":"#27ae60","פירות":"#9b59b6","אגוזים":"#e67e22","תיבול":"#1abc9c","שתייה":"#2980b9","תוספים":"#e91e63","אחר":"#777"};
+
+const WORKOUTS = {
+  A:{label:"A",full:"חזה + כתפיים + טריצפס",color:"#e74c3c",exercises:[
+    {name:"Bench Press",sets:4,reps:"8-10",weight:40},
+    {name:"Incline Press 30°",sets:3,reps:"10-12",weight:30},
+    {name:"Overhead Press",sets:3,reps:"10",weight:20},
+    {name:"Lateral Raise",sets:3,reps:"15",weight:2},
+    {name:"Tricep Extension",sets:3,reps:"12",weight:10},
+    {name:"Push-Ups",sets:2,reps:"מקסימום",weight:null},
+    {name:"Plank",sets:3,reps:"45שנ",weight:null},
+    {name:"Dead Bug",sets:3,reps:"10",weight:null},
+    {name:"Hollow Body Hold",sets:2,reps:"30שנ",weight:null},
+  ]},
+  B:{label:"B",full:"גב + ביצפס",color:"#8e44ad",exercises:[
+    {name:"Bent Over Row",sets:4,reps:"8-10",weight:40},
+    {name:"Single Arm Row",sets:3,reps:"10",weight:30},
+    {name:"Band Pull Apart",sets:3,reps:"20",weight:null},
+    {name:"Bicep Curl",sets:3,reps:"12",weight:20},
+    {name:"Dead Bug",sets:3,reps:"10",weight:null},
+    {name:"Plank",sets:3,reps:"45שנ",weight:null},
+    {name:"Hollow Body Hold",sets:2,reps:"30שנ",weight:null},
+  ]},
+  C:{label:"C",full:"רגליים + ליבה",color:"#e67e22",exercises:[
+    {name:"Goblet Squat",sets:4,reps:"15",weight:10},
+    {name:"Romanian Deadlift",sets:4,reps:"10",weight:40},
+    {name:"Reverse Lunge",sets:3,reps:"10",weight:20},
+    {name:"Glute Bridge",sets:3,reps:"15",weight:null},
+    {name:"Plank",sets:3,reps:"45שנ",weight:null},
+    {name:"Dead Bug",sets:3,reps:"10",weight:null},
+    {name:"Hollow Body Hold",sets:2,reps:"30שנ",weight:null},
+  ]}
+};
+
+const INITIAL_FOODS = [
+  {id:"hafuch",name:"הפוך שיבולת שועל",cal:100,protein:1.1,carbs:12,fat:3,unit:"יחידה",category:"שתייה"},
+  {id:"espresso",name:"אספרסו",cal:5,protein:0.3,carbs:0.5,fat:0.1,unit:"יחידה",category:"שתייה"},
+  {id:"chicken_breast",name:"חזה עוף",cal:110,protein:23,carbs:0,fat:2.5,unit:"גרם",category:"חלבון"},
+  {id:"pargit",name:"פרגית צלויה",cal:200,protein:30,carbs:0,fat:9,unit:"גרם",category:"חלבון"},
+  {id:"tuna_water",name:"טונה במים מסוננת",cal:110,protein:26,carbs:0,fat:1,unit:"גרם",category:"חלבון"},
+  {id:"tuna_oil",name:"טונה בשמן מסוננת",cal:138,protein:30,carbs:0,fat:2.5,unit:"גרם",category:"חלבון"},
+  {id:"egg_whole",name:"ביצה שלמה",cal:143,protein:12.6,carbs:0.7,fat:9.5,unit:"גרם",category:"חלבון"},
+  {id:"egg_white",name:"לבן ביצה",cal:52,protein:10.9,carbs:0.7,fat:0.2,unit:"גרם",category:"חלבון"},
+  {id:"prosciutto",name:"פרושוטו",cal:239,protein:28,carbs:0,fat:14,unit:"גרם",category:"חלבון"},
+  {id:"cottage_3",name:"קוטג׳ 3%",cal:70,protein:11,carbs:3,fat:1.5,unit:"גרם",category:"חלב"},
+  {id:"cottage_5",name:"קוטג׳ 5%",cal:105,protein:12,carbs:3.5,fat:5,unit:"גרם",category:"חלב"},
+  {id:"bulgarian_5",name:"בולגרית 5%",cal:150,protein:10,carbs:3,fat:5,unit:"גרם",category:"חלב"},
+  {id:"yellow_9",name:"גבינה צהובה 9%",cal:247,protein:23,carbs:0,fat:9,unit:"גרם",category:"חלב"},
+  {id:"yellow_15",name:"גבינה צהובה 15%",cal:253,protein:25,carbs:0,fat:15,unit:"גרם",category:"חלב"},
+  {id:"tzfatit_5",name:"צפתית 5%",cal:150,protein:11.5,carbs:3,fat:5,unit:"גרם",category:"חלב"},
+  {id:"yogurt_protein",name:"יוגורט חלבון",cal:87,protein:15.4,carbs:4,fat:0.5,unit:"גרם",category:"חלב"},
+  {id:"protein_powder",name:"אבקת חלבון",cal:375,protein:78,carbs:5,fat:4,unit:"גרם",category:"תוספים"},
+  {id:"pb_powder",name:"אבקת חמאת בוטנים",cal:461,protein:46,carbs:23,fat:15,unit:"גרם",category:"תוספים"},
+  {id:"buckwheat",name:"כוסמת מבושלת",cal:111,protein:4,carbs:23,fat:0.7,unit:"גרם",category:"פחמימות"},
+  {id:"oats",name:"שיבולת שועל",cal:379,protein:13,carbs:68,fat:6.5,unit:"גרם",category:"פחמימות"},
+  {id:"rice_cake",name:"פריכית אורז מלא",cal:384,protein:7.5,carbs:82,fat:2.8,unit:"גרם",category:"פחמימות"},
+  {id:"buckwheat_cake",name:"פריכית כוסמת",cal:327,protein:9.5,carbs:70,fat:1.5,unit:"גרם",category:"פחמימות"},
+  {id:"sourdough",name:"לחם מחמצת ביתי",cal:242,protein:8.5,carbs:47,fat:1.5,unit:"גרם",category:"פחמימות"},
+  {id:"sweet_potato_orange",name:"בטטה כתומה",cal:90,protein:1.6,carbs:21,fat:0.1,unit:"גרם",category:"פחמימות"},
+  {id:"sweet_potato_japanese",name:"בטטה יפנית",cal:113,protein:1.6,carbs:27,fat:0.1,unit:"גרם",category:"פחמימות"},
+  {id:"white_rice",name:"אורז לבן מבושל",cal:130,protein:2.7,carbs:28,fat:0.3,unit:"גרם",category:"פחמימות"},
+  {id:"cucumber",name:"מלפפון",cal:15,protein:0.6,carbs:3.6,fat:0.1,unit:"גרם",category:"ירקות"},
+  {id:"cherry_tomato",name:"שרי",cal:18,protein:0.9,carbs:3.9,fat:0.2,unit:"גרם",category:"ירקות"},
+  {id:"tomato",name:"עגבניה",cal:18,protein:0.9,carbs:3.9,fat:0.2,unit:"גרם",category:"ירקות"},
+  {id:"bell_yellow",name:"גמבה צהובה",cal:31,protein:1,carbs:6,fat:0.3,unit:"גרם",category:"ירקות"},
+  {id:"bell_red",name:"גמבה אדומה",cal:31,protein:1,carbs:6,fat:0.3,unit:"גרם",category:"ירקות"},
+  {id:"hot_pepper",name:"פלפל חריף",cal:29,protein:1.3,carbs:6,fat:0.5,unit:"גרם",category:"ירקות"},
+  {id:"purple_cabbage",name:"כרוב סגול",cal:27,protein:1.3,carbs:6,fat:0.1,unit:"גרם",category:"ירקות"},
+  {id:"lettuce",name:"חסה",cal:15,protein:1.4,carbs:2.9,fat:0.2,unit:"גרם",category:"ירקות"},
+  {id:"carrot",name:"גזר",cal:41,protein:0.9,carbs:10,fat:0.2,unit:"גרם",category:"ירקות"},
+  {id:"broccoli",name:"ברוקולי מבושל",cal:35,protein:3,carbs:7,fat:0.4,unit:"גרם",category:"ירקות"},
+  {id:"avocado",name:"אבוקדו",cal:160,protein:2,carbs:9,fat:15,unit:"גרם",category:"ירקות"},
+  {id:"olives",name:"זיתים",cal:145,protein:1,carbs:3.8,fat:15,unit:"גרם",category:"ירקות"},
+  {id:"pickles",name:"מלפפון חמוץ",cal:46,protein:0.9,carbs:10,fat:0,unit:"גרם",category:"ירקות"},
+  {id:"peach",name:"אפרסק",cal:39,protein:0.9,carbs:10,fat:0.3,unit:"גרם",category:"פירות"},
+  {id:"nectarine",name:"נקטרינה",cal:44,protein:1.1,carbs:11,fat:0.3,unit:"גרם",category:"פירות"},
+  {id:"apple",name:"תפוח",cal:52,protein:0.3,carbs:14,fat:0.2,unit:"גרם",category:"פירות"},
+  {id:"banana",name:"בננה",cal:89,protein:1.1,carbs:23,fat:0.3,unit:"גרם",category:"פירות"},
+  {id:"watermelon",name:"אבטיח",cal:30,protein:0.6,carbs:8,fat:0.2,unit:"גרם",category:"פירות"},
+  {id:"blueberries",name:"אוכמניות",cal:57,protein:0.7,carbs:14,fat:0.3,unit:"גרם",category:"פירות"},
+  {id:"apricot",name:"משמש",cal:48,protein:1.4,carbs:11,fat:0.4,unit:"גרם",category:"פירות"},
+  {id:"kiwi",name:"קיווי",cal:61,protein:1.1,carbs:15,fat:0.5,unit:"גרם",category:"פירות"},
+  {id:"pear",name:"אגס",cal:57,protein:0.4,carbs:15,fat:0.1,unit:"גרם",category:"פירות"},
+  {id:"almonds",name:"שקדים",cal:579,protein:21,carbs:22,fat:50,unit:"גרם",category:"אגוזים"},
+  {id:"walnuts",name:"אגוזי מלך",cal:654,protein:15,carbs:14,fat:65,unit:"גרם",category:"אגוזים"},
+  {id:"pecans",name:"פקאן",cal:691,protein:9,carbs:14,fat:72,unit:"גרם",category:"אגוזים"},
+  {id:"hazelnuts",name:"לוז",cal:628,protein:15,carbs:17,fat:61,unit:"גרם",category:"אגוזים"},
+  {id:"dijon",name:"חרדל דיז׳ון",cal:140,protein:6.5,carbs:10,fat:9,unit:"גרם",category:"תיבול"},
+  {id:"schug",name:"סחוג אדום",cal:110,protein:3,carbs:12,fat:6,unit:"גרם",category:"תיבול"},
+];
+
+const INITIAL_MEALS = [
+  {id:"m1",name:"ארוחת בוקר",emoji:"🌅",items:[{foodId:"hafuch",grams:1},{foodId:"cottage_5",grams:80},{foodId:"tuna_oil",grams:45},{foodId:"bulgarian_5",grams:30},{foodId:"egg_white",grams:32},{foodId:"cucumber",grams:80},{foodId:"cherry_tomato",grams:90},{foodId:"buckwheat_cake",grams:13}]},
+  {id:"m2",name:"צהריים עוף",emoji:"🍗",items:[{foodId:"chicken_breast",grams:200},{foodId:"buckwheat",grams:80},{foodId:"cucumber",grams:80},{foodId:"cherry_tomato",grams:80},{foodId:"dijon",grams:8},{foodId:"schug",grams:8}]},
+  {id:"m3",name:"ארוחת לילה",emoji:"🌙",items:[{foodId:"yogurt_protein",grams:130},{foodId:"protein_powder",grams:25},{foodId:"pb_powder",grams:7},{foodId:"oats",grams:10}]},
+  {id:"m4",name:"שייק חלבון",emoji:"🥤",items:[{foodId:"protein_powder",grams:33},{foodId:"oats",grams:15},{foodId:"pb_powder",grams:13},{foodId:"blueberries",grams:40}]},
+];
+
+// ── STATE ─────────────────────────────────────────────────────────
+let foods = [], meals = [], foodLog = [], workout = null, catFilter = "הכל";
+let todayWeight = null, weightHistory = [];
+const today = new Date().toDateString();
+
+// ── LOCALSTORAGE ──────────────────────────────────────────────────
+function lsGet(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; } }
+function lsSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
+
+function loadAll() {
+  foods = lsGet("sh_foods", INITIAL_FOODS);
+  meals = lsGet("sh_meals", INITIAL_MEALS);
+  const logDate = lsGet("sh_log_date", "");
+  foodLog = logDate === today ? lsGet("sh_log", []) : [];
+  workout = lsGet("sh_workout", null);
+  weightHistory = lsGet("sh_weight_hist", []);
+  const tw = lsGet("sh_weight_today", null);
+  todayWeight = tw?.date === today ? tw.weight : null;
+}
+
+function saveLog() { lsSet("sh_log", foodLog); lsSet("sh_log_date", today); }
+function saveFoods() { lsSet("sh_foods", foods); }
+function saveMeals() { lsSet("sh_meals", meals); }
+function saveWorkout() { lsSet("sh_workout", workout); }
+function saveWeightHistory() { lsSet("sh_weight_hist", weightHistory); }
+
+// ── HELPERS ───────────────────────────────────────────────────────
+const r1 = n => Math.round(n*10)/10;
+function calcN(food, grams) {
+  const ratio = food.unit === "יחידה" ? grams : grams/100;
+  return {cal:r1(food.cal*ratio),protein:r1(food.protein*ratio),carbs:r1(food.carbs*ratio),fat:r1(food.fat*ratio)};
+}
+function sumN(items) {
+  return items.reduce((acc,item) => {
+    const food = foods.find(f=>f.id===item.foodId); if(!food) return acc;
+    const n = calcN(food,item.grams);
+    return {cal:r1(acc.cal+n.cal),protein:r1(acc.protein+n.protein),carbs:r1(acc.carbs+n.carbs),fat:r1(acc.fat+n.fat)};
+  },{cal:0,protein:0,carbs:0,fat:0});
+}
+function now() { return new Date().toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"}); }
+function showToast(msg) {
+  const t=document.getElementById("toast"); t.textContent=msg; t.style.display="block";
+  setTimeout(()=>t.style.display="none",2000);
+}
+
+// ── WEIGHT ────────────────────────────────────────────────────────
+function saveWeight() {
+  const v = parseFloat(document.getElementById("weightIn").value);
+  if(isNaN(v)) return;
+  todayWeight = v;
+  lsSet("sh_weight_today",{date:today,weight:v});
+  weightHistory = [{date:today,dateStr:new Date().toLocaleDateString("he-IL"),weight:v},...weightHistory.filter(e=>e.date!==today)].slice(0,30);
+  saveWeightHistory();
+  document.getElementById("weightIn").value="";
+  showToast(`✓ ${v} ק"ג נשמר`);
+  renderHeader(); renderWeightHistory();
+}
+
+// ── HEADER ────────────────────────────────────────────────────────
+function renderHeader() {
+  const t = sumN(foodLog);
+  const calPct = Math.min(100,Math.round((t.cal/DAILY.cal)*100));
+  const protPct = Math.min(100,Math.round((t.protein/DAILY.protein)*100));
+  document.getElementById("calDisplay").textContent = `${t.cal} / ${DAILY.cal}`;
+  document.getElementById("calBar").style.width = calPct+"%";
+  document.getElementById("hProtein").textContent = t.protein+"g";
+  document.getElementById("hCarbs").textContent = t.carbs+"g";
+  document.getElementById("hFat").textContent = t.fat+"g";
+  document.getElementById("hLeft").textContent = Math.max(0,DAILY.cal-t.cal);
+  document.getElementById("proteinPct").textContent = protPct+"%";
+  const arc = document.getElementById("proteinArc");
+  const circ = 2*Math.PI*22; arc.style.strokeDasharray=`${(protPct/100)*circ} ${circ}`;
+  document.getElementById("weightDisplay").textContent = todayWeight ? `${todayWeight} ק"ג` : "לא הוכנס עדיין";
+  document.getElementById("weightDisplay").style.color = todayWeight ? "#00d68f" : "#555";
+  document.getElementById("todayStr").textContent = new Date().toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long"});
+}
+
+// ── QUICK MEALS ───────────────────────────────────────────────────
+function renderQuickMeals() {
+  const c = document.getElementById("quickMeals"); c.innerHTML="";
+  meals.forEach(meal => {
+    const mt = sumN(meal.items);
+    const d = document.createElement("div");
+    d.style.cssText="background:#0f0f1a;border:1px solid #1a1a2a;border-radius:9px;padding:8px 10px;cursor:pointer;flex-shrink:0;min-width:95px";
+    d.innerHTML=`<div style="font-size:17px;margin-bottom:2px">${meal.emoji}</div><div style="font-size:9px;font-weight:bold;margin-bottom:2px">${meal.name}</div><div style="font-size:9px;color:#555">${mt.cal} קל׳</div><div style="font-size:9px;color:#00d68f">${mt.protein}g</div>`;
+    d.onclick=()=>{ foodLog=[...foodLog,...meal.items.map(i=>({...i,time:now(),id:Date.now()+Math.random()}))]; saveLog(); renderAll(); showToast(`✓ ${meal.name}`); };
+    c.appendChild(d);
+  });
+}
+
+// ── LOG ───────────────────────────────────────────────────────────
+function renderLog() {
+  const label = document.getElementById("logLabel");
+  const list = document.getElementById("logList");
+  if(!foodLog.length){label.textContent="";list.innerHTML='<div style="text-align:center;color:#555;padding:30px 0;font-size:13px">📋 יומן ריק — הוסף מזון</div>';return;}
+  label.textContent=`יומן היום (${foodLog.length})`;
+  const shown = [...foodLog].reverse().slice(0,8);
+  list.innerHTML = shown.map(item=>{
+    const food=foods.find(f=>f.id===item.foodId); if(!food) return "";
+    const n=calcN(food,item.grams);
+    const dot=CAT_COLORS[food.category]||"#777";
+    return `<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:#0f0f1a;border-radius:7px;margin-bottom:5px;border:1px solid #1a1a2a">
+      <div style="width:6px;height:6px;border-radius:50%;background:${dot};flex-shrink:0"></div>
+      <div style="flex:1"><div style="font-size:12px">${food.name} <span style="color:#555">${food.unit==="יחידה"?item.grams+"יח׳":item.grams+"ג"}</span></div><div style="font-size:10px;color:#555">${item.time} · ${n.cal}קל׳ · ${n.protein}g</div></div>
+      <button onclick="removeLog('${item.id}')" style="background:none;border:none;color:#e74c3c;font-size:14px;cursor:pointer">✕</button>
+    </div>`;
+  }).join("");
+  if(foodLog.length>8) list.innerHTML+=`<div style="text-align:center;font-size:10px;color:#555;padding:4px">ועוד ${foodLog.length-8}...</div>`;
+}
+
+function removeLog(id) { foodLog=foodLog.filter(i=>String(i.id)!==String(id)); saveLog(); renderAll(); }
+
+// ── WEIGHT HISTORY ────────────────────────────────────────────────
+function renderWeightHistory() {
+  const sec=document.getElementById("weightHistorySection");
+  if(weightHistory.length<2){sec.style.display="none";return;}
+  sec.style.display="block";
+  const list=document.getElementById("weightHistoryList");
+  list.innerHTML=weightHistory.slice(0,5).map((e,i)=>`
+    <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #1a1a2a;font-size:11px">
+      <span style="color:#555">${e.dateStr}</span>
+      <span style="color:${i===0?"#00d68f":"#f0f0f0"};font-weight:${i===0?"bold":"normal"}">${e.weight} ק"ג</span>
+    </div>`).join("");
+}
+
+// ── FOOD LIST ─────────────────────────────────────────────────────
+function renderCatChips() {
+  const cats=["הכל",...new Set(foods.map(f=>f.category))];
+  document.getElementById("catChips").innerHTML=cats.map(c=>`<button class="chip${catFilter===c?" active":""}" onclick="setCat('${c}')">${c}</button>`).join("");
+}
+function setCat(c){catFilter=c;renderFoodList();renderCatChips();}
+function renderFoodList() {
+  const q=document.getElementById("foodSearch").value;
+  const filtered=foods.filter(f=>(catFilter==="הכל"||f.category===catFilter)&&(f.name.includes(q)||f.category.includes(q)));
+  document.getElementById("foodList").innerHTML=filtered.map(food=>{
+    const dot=CAT_COLORS[food.category]||"#777";
+    return `<div style="display:flex;align-items:center;gap:7px;padding:8px 10px;background:#0f0f1a;border-radius:8px;margin-bottom:5px;border:1px solid #1a1a2a">
+      <div style="width:6px;height:6px;border-radius:50%;background:${dot};flex-shrink:0"></div>
+      <div style="flex:1"><div style="font-size:12px;font-weight:bold">${food.name}</div><div style="font-size:10px;color:#555">${food.unit==="יחידה"?"ליח׳":"ל-100ג"}: ${food.cal}קל׳ · ${food.protein}g</div></div>
+      <input type="number" id="gi_${food.id}" style="width:50px;text-align:center;padding:4px 4px;font-size:11px" placeholder="${food.unit==="יחידה"?"יח׳":"ג"}" onkeydown="if(event.key==='Enter')addFoodToLog('${food.id}')">
+      <button onclick="addFoodToLog('${food.id}')" style="background:#ff6b35;color:white;border-radius:7px;padding:5px 9px;font-size:15px;border:none;cursor:pointer">+</button>
+    </div>`;
+  }).join("");
+}
+
+function addFoodToLog(id) {
+  const inp=document.getElementById("gi_"+id); if(!inp) return;
+  const g=parseFloat(inp.value); if(!g||g<=0) return;
+  foodLog=[...foodLog,{foodId:id,grams:g,time:now(),id:Date.now()}];
+  saveLog(); inp.value=""; renderAll(); showToast("✓ נוסף");
+}
+
+function addNewFood() {
+  const name=document.getElementById("nfName").value;
+  const cal=parseFloat(document.getElementById("nfCal").value);
+  if(!name||!cal) return;
+  const food={id:"c_"+Date.now(),name,cal,protein:parseFloat(document.getElementById("nfProtein").value)||0,carbs:parseFloat(document.getElementById("nfCarbs").value)||0,fat:parseFloat(document.getElementById("nfFat").value)||0,unit:"גרם",category:document.getElementById("nfCat").value};
+  foods=[...foods,food]; saveFoods();
+  ["nfName","nfCal","nfProtein","nfCarbs","nfFat"].forEach(id=>document.getElementById(id).value="");
+  renderFoodList(); showToast(`✓ ${name} נוסף`);
+}
+
+// ── WORKOUT ───────────────────────────────────────────────────────
+function renderWorkoutPicker() {
+  document.getElementById("workoutPicker").innerHTML=Object.entries(WORKOUTS).map(([key,w])=>`
+    <div onclick="startWorkout('${key}')" style="background:#0f0f1a;border:2px solid ${w.color};border-radius:11px;padding:14px 16px;margin-bottom:9px;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+      <div><div style="font-size:19px;font-weight:bold;letter-spacing:2px;color:${w.color}">אימון ${key}</div><div style="font-size:11px;color:#555;margin-top:2px">${w.full}</div><div style="font-size:10px;color:#555;margin-top:3px">${w.exercises.length} תרגילים</div></div>
+      <div style="font-size:40px;font-weight:bold;color:${w.color};opacity:0.15">${key}</div>
+    </div>`).join("");
+}
+
+function startWorkout(type) {
+  workout={type,sets:WORKOUTS[type].exercises.map(ex=>({name:ex.name,targetSets:ex.sets,targetReps:ex.reps,defaultWeight:ex.weight,setData:Array.from({length:ex.sets},()=>({weight:ex.weight??"",reps:"",done:false}))}))};
+  saveWorkout(); showWLog(); renderAll();
+}
+
+function showWLog() {
+  document.getElementById("wPick").style.display="none";
+  document.getElementById("wLog").style.display="block";
+  document.getElementById("wSum").style.display="none";
+  renderWLog();
+}
+
+function showWSum() {
+  document.getElementById("wPick").style.display="none";
+  document.getElementById("wLog").style.display="none";
+  document.getElementById("wSum").style.display="block";
+  renderWSum();
+}
+
+function backToWLog(){showWLog();}
+
+function endWorkout() {
+  workout=null; saveWorkout();
+  document.getElementById("wPick").style.display="block";
+  document.getElementById("wLog").style.display="none";
+  document.getElementById("wSum").style.display="none";
+  switchTab("home"); renderAll();
+}
+
+function getWStats() {
+  if(!workout) return {done:0,total:0,pct:0};
+  const done=workout.sets.reduce((a,ex)=>a+ex.setData.filter(s=>s.done).length,0);
+  const total=workout.sets.reduce((a,ex)=>a+ex.targetSets,0);
+  return {done,total,pct:total?Math.round((done/total)*100):0};
+}
+
+function renderWLog() {
+  if(!workout) return;
+  const w=WORKOUTS[workout.type], {done,total,pct}=getWStats();
+  document.getElementById("wLogTitle").textContent=`אימון ${workout.type}`;
+  document.getElementById("wLogTitle").style.color=w.color;
+  document.getElementById("wLogSub").textContent=w.full;
+  document.getElementById("wLogPct").textContent=pct+"%";
+  document.getElementById("wLogPct").style.color=w.color;
+  document.getElementById("wLogBar").style.width=pct+"%";
+  document.getElementById("wLogBar").style.background=w.color;
+  const circ=2*Math.PI*17;
+  const arc=document.getElementById("wLogArc");
+  arc.style.strokeDasharray=`${(pct/100)*circ} ${circ}`;
+  arc.style.stroke=w.color;
+
+  let prevIsCore=false;
+  document.getElementById("wExercises").innerHTML=workout.sets.map((ex,ei)=>{
+    const isCore=CORE_IDS.includes(ex.name);
+    const showBanner=isCore && !prevIsCore && ei>0;
+    prevIsCore=isCore;
+    const allDone=ex.setData.every(s=>s.done);
+    const setsHTML=ex.setData.map((s,si)=>`
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;padding:6px 8px;background:#080810;border-radius:6px;border:1px solid ${s.done?w.color+"44":"#1a1a2a"}">
+        <div style="font-size:9px;color:#555;min-width:28px;text-align:center">סט ${si+1}</div>
+        ${ex.defaultWeight!==null?`<div style="flex:1"><div style="font-size:8px;color:#555;text-align:center;margin-bottom:1px">משקל</div><input type="number" value="${s.weight}" placeholder="${ex.defaultWeight||"—"}" onchange="updSet(${ei},${si},'weight',this.value)" style="text-align:center;padding:4px;font-size:11px;width:100%"></div>`:""}
+        <div style="flex:1"><div style="font-size:8px;color:#555;text-align:center;margin-bottom:1px">חזרות</div><input type="number" value="${s.reps}" placeholder="${ex.targetReps.split("-")[0]}" onchange="updSet(${ei},${si},'reps',this.value)" style="text-align:center;padding:4px;font-size:11px;width:100%"></div>
+        <button onclick="togDone(${ei},${si})" style="background:${s.done?"#00d68f":"#1a1a2a"};border:2px solid ${s.done?"#00d68f":"#1a1a2a"};border-radius:50%;width:26px;height:26px;color:white;font-size:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer">${s.done?"✓":"○"}</button>
+      </div>`).join("");
+    return `${showBanner?'<div class="core-banner">🔥 בלוק ליבה</div>':""}
+      <div style="background:#0f0f1a;border:1px solid ${allDone?w.color+"55":"#1a1a2a"};border-radius:8px;margin-bottom:6px;overflow:hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid #1a1a2a">
+          <div><div style="font-size:12px;font-weight:bold;color:${w.color};letter-spacing:1px">${ex.name}</div><div style="font-size:9px;color:#555">${ex.targetSets} × ${ex.targetReps}${ex.defaultWeight?` | ${ex.defaultWeight}ק"ג`:""}</div></div>
+          <div style="font-size:15px">${allDone?"✅":"⏳"}</div>
+        </div>
+        <div style="padding:6px 9px">${setsHTML}</div>
+      </div>`;
+  }).join("");
+}
+
+function updSet(ei,si,field,val) {
+  workout.sets[ei].setData[si][field]=val; saveWorkout(); updateWProgress();
+}
+
+function togDone(ei,si) {
+  workout.sets[ei].setData[si].done=!workout.sets[ei].setData[si].done; saveWorkout(); renderWLog();
+  updateWProgress(); renderAll();
+}
+
+function updateWProgress() {
+  const {pct}=getWStats(), w=WORKOUTS[workout.type];
+  const circ=2*Math.PI*17;
+  document.getElementById("wLogPct").textContent=pct+"%";
+  document.getElementById("wLogBar").style.width=pct+"%";
+  const arc=document.getElementById("wLogArc");
+  arc.style.strokeDasharray=`${(pct/100)*circ} ${circ}`;
+}
+
+function renderWSum() {
+  if(!workout) return;
+  const w=WORKOUTS[workout.type], {done,total}=getWStats();
+  document.getElementById("wSumTitle").textContent=`סיכום אימון ${workout.type}`;
+  document.getElementById("wSumTitle").style.color=w.color;
+  document.getElementById("wSumSub").textContent=w.full;
+  document.getElementById("wSumBadge").textContent=`✓ ${done}/${total} סטים`;
+
+  let prevIsCore=false;
+  document.getElementById("wSumList").innerHTML=workout.sets.map((ex,ei)=>{
+    const isCore=CORE_IDS.includes(ex.name), showBanner=isCore&&!prevIsCore&&ei>0;
+    prevIsCore=isCore;
+    const prog=getProg(ex,w);
+    const rows=ex.setData.map((s,si)=>`
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #1a1a2a;font-size:11px">
+        <span style="color:#555">סט ${si+1}</span>
+        <span>${s.done?(s.weight?s.weight+' ק"ג':"גוף")+(s.reps?" × "+s.reps:"")+" ✅":'<span style="color:#555">לא הושלם</span>'}</span>
+      </div>`).join("");
+    return `${showBanner?'<div class="core-banner">🔥 בלוק ליבה</div>':""}
+      <div style="background:#0f0f1a;border:1px solid #1a1a2a;border-radius:8px;margin-bottom:6px;padding:9px 11px">
+        <div style="font-size:13px;font-weight:bold;color:${w.color};letter-spacing:1px;margin-bottom:6px;border-bottom:1px solid #1a1a2a;padding-bottom:4px">${ex.name}</div>
+        ${rows}
+        ${prog?`<div style="background:#ff6b3511;border:1px solid #ff6b3544;border-radius:6px;padding:7px 9px;margin-top:8px;font-size:10px;color:#ffb49a">${prog}</div>`:""}
+      </div>`;
+  }).join("");
+}
+
+function getProg(ex,w) {
+  if(!ex.defaultWeight||!ex.setData.every(s=>s.done&&s.reps)) return null;
+  const parts=ex.targetReps.split("-"), upper=parseInt(parts[parts.length-1]);
+  if(isNaN(upper)) return null;
+  return ex.setData.every(s=>parseInt(s.reps)>=upper)?`🔥 העלה ל-${Number(ex.defaultWeight)+2.5} ק"ג שבוע הבא`:null;
+}
+
+// ── WORKOUT HOME CARD ─────────────────────────────────────────────
+function renderWorkoutCard() {
+  if(!workout){
+    document.getElementById("workoutStatus").textContent="לא התחלת אימון";
+    document.getElementById("workoutStatus").style.color="#555";
+    document.getElementById("workoutRingWrap").style.display="none";
+    document.getElementById("workoutBtns").innerHTML='<button class="btn-orange w100" style="border-radius:8px" onclick="goToWorkout()">התחל אימון</button>';
+    return;
+  }
+  const w=WORKOUTS[workout.type], {done,total,pct}=getWStats();
+  document.getElementById("workoutStatus").innerHTML=`<span style="color:${w.color};font-size:13px;font-weight:bold;letter-spacing:1px">אימון ${workout.type} — ${w.full}</span><br><span style="font-size:10px;color:#555">${done}/${total} סטים · ${pct}%</span>`;
+  document.getElementById("workoutRingWrap").style.display="block";
+  const circ=2*Math.PI*17;
+  const arc=document.getElementById("workoutArc");
+  arc.style.strokeDasharray=`${(pct/100)*circ} ${circ}`;
+  arc.style.stroke=w.color;
+  document.getElementById("workoutRingPct").textContent=pct+"%";
+  document.getElementById("workoutRingPct").style.color=w.color;
+  document.getElementById("workoutBtns").innerHTML=`<button style="background:${w.color};color:white;flex:2;padding:8px 0;font-size:12px;border-radius:8px;border:none;cursor:pointer;font-family:'Courier New',monospace" onclick="goToWorkout()">המשך אימון</button><button class="btn-dark" style="flex:1;border-radius:8px;margin-right:8px" onclick="endWorkout()">סיים</button>`;
+}
+
+function goToWorkout() {
+  switchTab("workout");
+  if(workout){showWLog();}
+  else{document.getElementById("wPick").style.display="block";document.getElementById("wLog").style.display="none";document.getElementById("wSum").style.display="none";}
+}
+
+// ── SUMMARY ───────────────────────────────────────────────────────
+function openSummary() {
+  const t=sumN(foodLog);
+  const calPct=Math.min(100,Math.round((t.cal/DAILY.cal)*100));
+  const protPct=Math.min(100,Math.round((t.protein/DAILY.protein)*100));
+  const todayStr=new Date().toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long"});
+  const L=[];
+  L.push(`📊 סיכום יומי — ${todayStr}`);
+  L.push(`⚖️ משקל: ${todayWeight?todayWeight+' ק"ג':"לא נמדד"}`);
+  L.push("");
+  L.push("🍽️ תזונה:");
+  L.push(`• קלוריות: ${t.cal} / ${DAILY.cal} (${calPct}%)`);
+  L.push(`• חלבון: ${t.protein}g / ${DAILY.protein}g (${protPct}%)`);
+  L.push(`• פחמ׳: ${t.carbs}g | שומן: ${t.fat}g`);
+  L.push(`• נותר: ${Math.max(0,DAILY.cal-t.cal)} קל׳ | ${Math.max(0,DAILY.protein-t.protein)}g חלבון`);
+  if(foodLog.length){
+    L.push(""); L.push("פירוט:");
+    const grp={};
+    foodLog.forEach(item=>{const food=foods.find(f=>f.id===item.foodId);if(!food)return;const n=calcN(food,item.grams);if(!grp[item.time])grp[item.time]=[];grp[item.time].push(`${food.name} ${food.unit==="יחידה"?item.grams+"יח׳":item.grams+"ג"} (${n.cal}קל׳, ${n.protein}g)`);});
+    Object.entries(grp).forEach(([t2,items])=>L.push(`[${t2}] ${items.join(", ")}`));
+  }
+  L.push("");
+  if(workout){
+    const {done,total,pct}=getWStats();
+    L.push(`💪 אימון ${workout.type} — ${WORKOUTS[workout.type].full}`);
+    L.push(`• ${done}/${total} סטים (${pct}%)`);
+    workout.sets.forEach(ex=>{const d=ex.setData.filter(s=>s.done);if(!d.length)return;L.push(`• ${ex.name}: ${d.map(s=>`${s.weight?s.weight+'ק"ג':"גוף"}×${s.reps||"?"}`).join(", ")}`);});
+  } else { L.push("💪 אימון: לא תועד"); }
+  document.getElementById("summaryText").value=L.join("\n");
+  document.getElementById("summaryModal").classList.add("open");
+}
+
+function closeSummary(e){if(e.target===document.getElementById("summaryModal"))document.getElementById("summaryModal").classList.remove("open");}
+
+function copySummary(){
+  const text=document.getElementById("summaryText").value;
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>{document.getElementById("copyBtn").textContent="✓ הועתק!";setTimeout(()=>document.getElementById("copyBtn").textContent="העתק ללוח",2000);showToast("✓ הועתק!");});}
+}
+
+// ── NAV ───────────────────────────────────────────────────────────
+function switchTab(id) {
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  document.getElementById("screen-"+id).classList.add("active");
+  document.getElementById("nav-"+id).classList.add("active");
+  if(id==="food"){renderCatChips();renderFoodList();}
+  if(id==="workout"){
+    if(workout){showWLog();}
+    else{document.getElementById("wPick").style.display="block";document.getElementById("wLog").style.display="none";document.getElementById("wSum").style.display="none";}
+  }
+}
+
+// ── RENDER ALL ────────────────────────────────────────────────────
+function renderAll() {
+  renderHeader(); renderQuickMeals(); renderLog(); renderWeightHistory(); renderWorkoutCard();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────
+loadAll();
+renderAll();
+renderWorkoutPicker();
+if(workout){showWLog();}
+</script>
+</body>
+</html>
