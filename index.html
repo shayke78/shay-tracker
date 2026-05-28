@@ -6,41 +6,43 @@
 <title>Shay Tracker</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:#f7f5f0;color:#1a1a2e;font-family:'Courier New',monospace;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:72px}
-input,select,textarea{background:#fff;border:0.5px solid #e0ddd6;border-radius:8px;color:#1a1a2e;font-size:13px;padding:8px 10px;outline:none;font-family:'Courier New',monospace;width:100%}
+body{background:#f0ede6;color:#1a1a1a;font-family:'Courier New',monospace;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:80px;font-size:15px}
+input,select,textarea{background:#fff;border:1.5px solid #c8c4bc;border-radius:8px;color:#1a1a1a;font-size:14px;padding:9px 11px;outline:none;font-family:'Courier New',monospace;width:100%}
 input:focus,select:focus,textarea:focus{border-color:#ff6b35}
-button{cursor:pointer;font-family:'Courier New',monospace;border:none;border-radius:8px;transition:opacity 0.1s}
-button:active{opacity:0.75}
-.card{background:#fff;border:0.5px solid #e0ddd6;border-radius:12px;margin-bottom:8px}
-.muted{color:#999}
-.badge{display:inline-block;border-radius:20px;padding:4px 14px;font-size:11px;font-weight:bold}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:0.5px solid #e0ddd6;display:flex;z-index:50}
-.nav button{flex:1;padding:12px 0;background:none;border:none;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#bbb}
-.nav button.active{color:#ff6b35}
-.nav .icon{font-size:20px}
-.screen{display:none;padding:12px 12px 0}.screen.active{display:block}
-.section-label{font-size:9px;color:#bbb;letter-spacing:2px;margin-bottom:7px;text-transform:uppercase}
-.chip{background:#f7f5f0;border:0.5px solid #e0ddd6;color:#999;border-radius:20px;padding:3px 10px;font-size:10px;cursor:pointer;white-space:nowrap}
+button{cursor:pointer;font-family:'Courier New',monospace;border:none;border-radius:8px;transition:opacity 0.15s}
+button:active{opacity:0.7}
+.card{background:#fff;border:1px solid #d0ccc4;border-radius:12px;margin-bottom:10px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1.5px solid #d0ccc4;display:flex;z-index:50}
+.nav button{flex:1;padding:13px 0;background:none;border:none;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#888}
+.nav button.active{color:#ff6b35;font-weight:bold}
+.nav .icon{font-size:22px}
+.screen{display:none;padding:14px 14px 0}.screen.active{display:block}
+.section-label{font-size:12px;color:#555;letter-spacing:1px;margin-bottom:8px;font-weight:bold;text-transform:uppercase}
+.chip{background:#e8e4dc;border:1.5px solid #c8c4bc;color:#444;border-radius:20px;padding:5px 13px;font-size:12px;cursor:pointer;white-space:nowrap;font-weight:bold}
 .chip.active{background:#ff6b35;border-color:#ff6b35;color:white}
-.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#16a34a;color:white;border-radius:20px;padding:7px 18px;font-size:12px;z-index:200;font-weight:bold;white-space:nowrap;display:none}
-.modal-overlay{position:fixed;inset:0;background:#0006;z-index:100;display:none;align-items:flex-end}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#16a34a;color:white;border-radius:20px;padding:8px 20px;font-size:13px;z-index:200;font-weight:bold;white-space:nowrap;display:none;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+.modal-overlay{position:fixed;inset:0;background:#0007;z-index:100;display:none;align-items:flex-end}
 .modal-overlay.open{display:flex}
-.modal{background:#fff;border-radius:16px 16px 0 0;padding:18px 14px;width:100%;max-width:480px;margin:0 auto;border-top:0.5px solid #e0ddd6;max-height:85vh;overflow-y:auto}
-.progress-bar{height:5px;background:#f0ece6;border-radius:3px;overflow:hidden}
+.modal{background:#f0ede6;border-radius:18px 18px 0 0;padding:20px 16px;width:100%;max-width:480px;margin:0 auto;max-height:88vh;overflow-y:auto}
+.modal-title{font-size:18px;color:#ff6b35;font-weight:bold;margin-bottom:14px}
+.progress-bar{height:6px;background:#ddd8d0;border-radius:3px;overflow:hidden}
 .progress-fill{height:100%;border-radius:3px;transition:width 0.5s}
-.ring-wrap{position:relative}
+.ring-wrap{position:relative;flex-shrink:0}
 .ring-wrap svg{transform:rotate(-90deg)}
 .ring-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.flex{display:flex}.gap8{gap:8px}.gap6{gap:6px}.jc-sb{justify-content:space-between}.ai-c{align-items:center}
-.w100{width:100%}.mt8{margin-top:8px}.mt6{margin-top:6px}.mb8{margin-bottom:8px}.mb6{margin-bottom:6px}
-.f1{flex:1}.f2{flex:2}
-.btn-orange{background:#ff6b35;color:white;padding:10px 0;font-size:13px;letter-spacing:1px}
-.btn-light{background:#f7f5f0;color:#666;padding:10px 0;font-size:12px;border:0.5px solid #e0ddd6}
-.btn-outline{background:#fff;border:1.5px solid #ff6b35;color:#ff6b35;padding:11px 0;font-size:13px;letter-spacing:1px}
-.header{background:#f7f5f0;padding:16px 13px 12px;border-bottom:0.5px solid #e0ddd6;position:sticky;top:0;z-index:10}
-.core-banner{background:#dcfce7;border:0.5px solid #86efac;border-radius:7px;margin:10px 0 6px;padding:5px 11px;font-size:9px;color:#16a34a;text-align:center;letter-spacing:2px}
-.free-workout-banner{background:#fef3c7;border:0.5px solid #fcd34d;border-radius:7px;padding:8px 12px;margin-bottom:8px;font-size:11px;color:#92400e}
+.btn-orange{background:#ff6b35;color:white;padding:12px 0;font-size:14px;font-weight:bold;letter-spacing:1px;border-radius:10px;border:none;width:100%}
+.btn-light{background:#e8e4dc;color:#333;padding:12px 0;font-size:13px;border:1.5px solid #c8c4bc;border-radius:10px;width:100%;font-weight:bold}
+.btn-outline{background:#fff;border:2px solid #ff6b35;color:#ff6b35;padding:12px 0;font-size:14px;font-weight:bold;border-radius:10px;width:100%}
+.header{background:#f0ede6;padding:16px 14px 12px;border-bottom:1.5px solid #d0ccc4;position:sticky;top:0;z-index:10}
+.core-banner{background:#dcfce7;border:1.5px solid #86efac;border-radius:8px;margin:12px 0 7px;padding:7px 13px;font-size:12px;color:#15803d;text-align:center;font-weight:bold;letter-spacing:1px}
+.meal-section{margin-bottom:14px}
+.meal-section-header{background:#ff6b35;color:white;padding:8px 12px;border-radius:8px 8px 0 0;font-size:13px;font-weight:bold;letter-spacing:1px}
+.log-item{display:flex;align-items:center;gap:9px;padding:9px 12px;background:#fff;border-bottom:1px solid #f0ece6}
+.log-item:last-child{border-bottom:none;border-radius:0 0 10px 10px}
+.log-item:first-child{border-radius:0}
+.creatine-box{display:flex;align-items:center;gap:10px;padding:10px 13px;background:#fff;border:1px solid #d0ccc4;border-radius:10px;margin-bottom:10px;cursor:pointer}
+.creatine-check{width:24px;height:24px;border-radius:6px;border:2px solid #c8c4bc;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:all 0.2s}
+.creatine-check.done{background:#ff6b35;border-color:#ff6b35;color:white}
 </style>
 </head>
 <body>
@@ -48,188 +50,226 @@ button:active{opacity:0.75}
 <div class="toast" id="toast"></div>
 
 <!-- SUMMARY MODAL -->
-<div class="modal-overlay" id="summaryModal" onclick="closeSummary(event)">
+<div class="modal-overlay" id="summaryModal" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="modal">
-    <div style="font-size:16px;color:#ff6b35;font-weight:bold;letter-spacing:1px;margin-bottom:11px">📋 סיכום לשליחה לשי</div>
-    <textarea id="summaryText" style="height:260px;resize:none;font-size:11px;line-height:1.7;background:#f7f5f0" readonly></textarea>
-    <div class="flex gap8 mt8">
-      <button class="btn-orange f2 w100" style="border-radius:8px" onclick="copySummary()" id="copyBtn">העתק ללוח</button>
-      <button class="btn-light f1 w100" style="border-radius:8px" onclick="document.getElementById('summaryModal').classList.remove('open')">סגור</button>
+    <div class="modal-title">📋 סיכום לשליחה לשי</div>
+    <textarea id="summaryText" style="height:280px;resize:none;font-size:12px;line-height:1.8;background:#fff" readonly></textarea>
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <button class="btn-orange" style="flex:2" onclick="copySummary()" id="copyBtn">העתק ללוח</button>
+      <button class="btn-light" style="flex:1" onclick="document.getElementById('summaryModal').classList.remove('open')">סגור</button>
     </div>
   </div>
 </div>
 
 <!-- FREE WORKOUT MODAL -->
-<div class="modal-overlay" id="freeWorkoutModal" onclick="closeFreeWorkout(event)">
+<div class="modal-overlay" id="freeWorkoutModal" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="modal">
-    <div style="font-size:16px;color:#ff6b35;font-weight:bold;margin-bottom:14px">תיעוד אימון חופשי</div>
-    <div style="font-size:10px;color:#999;margin-bottom:5px">סוג אימון</div>
-    <div class="flex gap6 mb8">
-      <button class="chip active" id="ftCF" onclick="setFT('קרוספיט')">קרוספיט</button>
-      <button class="chip" id="ftRun" onclick="setFT('ריצה')">ריצה</button>
-      <button class="chip" id="ftOther" onclick="setFT('אחר')">אחר</button>
+    <div class="modal-title">💪 אימון חופשי</div>
+    <div style="font-size:12px;color:#555;margin-bottom:7px;font-weight:bold">סוג אימון</div>
+    <div style="display:flex;gap:7px;margin-bottom:12px">
+      <button class="chip active" id="ftCF" onclick="setFT('קרוספיט',this)">קרוספיט</button>
+      <button class="chip" id="ftRun" onclick="setFT('ריצה',this)">ריצה</button>
+      <button class="chip" id="ftOther" onclick="setFT('אחר',this)">אחר</button>
     </div>
-    <div class="flex gap6 mb6">
-      <div class="f1"><div style="font-size:10px;color:#999;margin-bottom:4px">קלוריות אקטיביות</div><input type="number" id="fwCal" placeholder="למשל 450"></div>
-      <div class="f1"><div style="font-size:10px;color:#999;margin-bottom:4px">דופק ממוצע</div><input type="number" id="fwHR" placeholder="BPM"></div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <div style="flex:1"><div style="font-size:12px;color:#444;font-weight:bold;margin-bottom:5px">קלוריות אקטיביות</div><input type="number" id="fwCal" placeholder="450"></div>
+      <div style="flex:1"><div style="font-size:12px;color:#444;font-weight:bold;margin-bottom:5px">דופק ממוצע BPM</div><input type="number" id="fwHR" placeholder="150"></div>
     </div>
-    <div class="flex gap6 mb6">
-      <div class="f1"><div style="font-size:10px;color:#999;margin-bottom:4px">זמן (דקות)</div><input type="number" id="fwTime" placeholder="60"></div>
-      <div class="f1"><div style="font-size:10px;color:#999;margin-bottom:4px">מרחק ק"מ (ריצה)</div><input type="number" id="fwDist" placeholder="6.0" step="0.1"></div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <div style="flex:1"><div style="font-size:12px;color:#444;font-weight:bold;margin-bottom:5px">זמן (דקות)</div><input type="number" id="fwTime" placeholder="60"></div>
+      <div style="flex:1"><div style="font-size:12px;color:#444;font-weight:bold;margin-bottom:5px">מרחק ק"מ</div><input type="number" id="fwDist" placeholder="6.0" step="0.1"></div>
     </div>
-    <div style="font-size:10px;color:#999;margin-bottom:4px">WOD / פירוט (אופציונלי)</div>
-    <textarea id="fwWOD" style="height:80px;resize:none;margin-bottom:10px;font-size:12px" placeholder="למשל: Murph Int — 1600m ריצה, 50 pull-ups..."></textarea>
-    <div class="flex gap8">
-      <button class="btn-orange f2 w100" style="border-radius:8px" onclick="saveFreeWorkout()">שמור אימון</button>
-      <button class="btn-light f1 w100" style="border-radius:8px" onclick="document.getElementById('freeWorkoutModal').classList.remove('open')">ביטול</button>
+    <div style="font-size:12px;color:#444;font-weight:bold;margin-bottom:5px">WOD / פירוט</div>
+    <textarea id="fwWOD" style="height:80px;resize:none;margin-bottom:12px;font-size:13px" placeholder="Murph Int — 1600m, 50 pull-ups..."></textarea>
+    <div style="display:flex;gap:8px">
+      <button class="btn-orange" style="flex:2" onclick="saveFreeWorkout()">שמור אימון</button>
+      <button class="btn-light" style="flex:1" onclick="document.getElementById('freeWorkoutModal').classList.remove('open')">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<!-- BUILD MEAL MODAL -->
+<div class="modal-overlay" id="buildMealModal" onclick="if(event.target===this)closeBuildMeal()">
+  <div class="modal">
+    <div class="modal-title">🍽️ הרכב ארוחה</div>
+    <div style="font-size:12px;color:#444;font-weight:bold;margin-bottom:7px">סוג ארוחה</div>
+    <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
+      <button class="chip active" onclick="setMealType('בוקר',this)">בוקר</button>
+      <button class="chip" onclick="setMealType('צהריים',this)">צהריים</button>
+      <button class="chip" onclick="setMealType('ערב',this)">ערב</button>
+      <button class="chip" onclick="setMealType('לילה',this)">לילה</button>
+      <button class="chip" onclick="setMealType('נשנוש',this)">נשנוש</button>
+    </div>
+    <input placeholder="🔍 חיפוש מזון..." id="buildSearch" style="margin-bottom:9px" oninput="renderBuildList()">
+    <div id="buildFoodList" style="max-height:300px;overflow-y:auto"></div>
+    <div id="buildSelectedItems" style="margin-top:10px"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn-orange" style="flex:2" onclick="saveBuildMeal()">הוסף ליומן</button>
+      <button class="btn-light" style="flex:1" onclick="closeBuildMeal()">ביטול</button>
     </div>
   </div>
 </div>
 
 <!-- HEADER -->
 <div class="header">
-  <div class="flex jc-sb ai-c mb8">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
     <div>
-      <div style="font-size:10px;color:#bbb;letter-spacing:1px" id="todayStr"></div>
-      <div style="font-size:22px;color:#ff6b35;font-weight:bold;letter-spacing:2px">שי אלקובי</div>
-      <div style="font-size:10px;color:#bbb">מאי–אוגוסט 2026</div>
+      <div style="font-size:12px;color:#666;font-weight:bold" id="todayStr"></div>
+      <div style="font-size:24px;color:#ff6b35;font-weight:bold;letter-spacing:2px;line-height:1.1">שי אלקובי</div>
+      <div style="font-size:12px;color:#666">מאי–אוגוסט 2026</div>
     </div>
     <div class="ring-wrap">
-      <svg width="54" height="54">
-        <circle cx="27" cy="27" r="22" fill="none" stroke="#e0ddd6" stroke-width="6"/>
-        <circle cx="27" cy="27" r="22" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round" id="proteinArc" style="stroke-dasharray:0 138.2;transition:stroke-dasharray 0.5s"/>
+      <svg width="58" height="58">
+        <circle cx="29" cy="29" r="23" fill="none" stroke="#ddd8d0" stroke-width="6"/>
+        <circle cx="29" cy="29" r="23" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round" id="proteinArc" style="stroke-dasharray:0 144.5;transition:stroke-dasharray 0.5s"/>
       </svg>
-      <div class="ring-center"><span style="font-size:9px;color:#16a34a;font-weight:bold" id="proteinPct">0%</span></div>
+      <div class="ring-center"><span style="font-size:11px;color:#16a34a;font-weight:bold" id="proteinPct">0%</span></div>
     </div>
   </div>
 
-  <div class="card flex ai-c gap8" style="padding:9px 11px;margin-bottom:8px">
-    <span style="font-size:16px">⚖️</span>
-    <div class="f1">
-      <div style="font-size:9px;color:#bbb">משקל בוקר</div>
-      <div style="font-size:15px;font-weight:bold;color:#bbb" id="weightDisplay">לא הוכנס עדיין</div>
+  <!-- Creatine -->
+  <div class="creatine-box" onclick="toggleCreatine()" id="creatineBox">
+    <div class="creatine-check" id="creatineCheck">○</div>
+    <div>
+      <div style="font-size:14px;font-weight:bold;color:#1a1a1a">קריאטין בוקר</div>
+      <div style="font-size:12px;color:#666" id="creatineStatus">לא סומן עדיין</div>
     </div>
-    <input type="number" step="0.1" placeholder="ק״ג" id="weightIn" style="width:65px;text-align:center;padding:5px 7px;font-size:12px" onkeydown="if(event.key==='Enter')saveWeight()">
-    <button class="btn-orange" style="padding:6px 11px;font-size:13px;border-radius:8px" onclick="saveWeight()">✓</button>
   </div>
 
-  <div class="card" style="padding:11px 13px">
-    <div class="flex jc-sb mb6"><span style="font-size:11px;color:#bbb">קלוריות</span><span style="font-size:11px;color:#ff6b35;font-weight:bold" id="calDisplay">0 / 1900</span></div>
-    <div class="progress-bar mb8"><div class="progress-fill" style="background:#ff6b35" id="calBar"></div></div>
-    <div class="flex jc-sb" style="font-size:11px">
-      <div style="text-align:center"><div style="color:#16a34a;font-weight:bold" id="hProtein">0g</div><div class="muted" style="font-size:9px">חלבון</div></div>
-      <div style="text-align:center"><div style="color:#2563eb;font-weight:bold" id="hCarbs">0g</div><div class="muted" style="font-size:9px">פחמ׳</div></div>
-      <div style="text-align:center"><div style="color:#d97706;font-weight:bold" id="hFat">0g</div><div class="muted" style="font-size:9px">שומן</div></div>
-      <div style="text-align:center"><div class="muted" style="font-weight:bold" id="hLeft">1900</div><div class="muted" style="font-size:9px">נותר</div></div>
+  <!-- Weight -->
+  <div class="card" style="display:flex;align-items:center;gap:9px;padding:10px 13px;margin-bottom:10px">
+    <span style="font-size:18px">⚖️</span>
+    <div style="flex:1">
+      <div style="font-size:12px;color:#555;font-weight:bold">משקל בוקר</div>
+      <div style="font-size:16px;font-weight:bold" id="weightDisplay" style="color:#888">לא הוכנס</div>
+    </div>
+    <input type="number" step="0.1" placeholder="ק״ג" id="weightIn" style="width:70px;text-align:center;padding:7px;font-size:13px" onkeydown="if(event.key==='Enter')saveWeight()">
+    <button class="btn-orange" style="padding:8px 13px;font-size:14px;width:auto" onclick="saveWeight()">✓</button>
+  </div>
+
+  <!-- Cal bar -->
+  <div class="card" style="padding:13px 15px">
+    <div style="display:flex;justify-content:space-between;margin-bottom:7px">
+      <span style="font-size:13px;color:#444;font-weight:bold">קלוריות יומי</span>
+      <span style="font-size:13px;color:#ff6b35;font-weight:bold" id="calDisplay">0 / 1900</span>
+    </div>
+    <div class="progress-bar" style="margin-bottom:10px"><div class="progress-fill" style="background:#ff6b35" id="calBar"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px">
+      <div style="text-align:center"><div style="color:#16a34a;font-weight:bold" id="hProtein">0g</div><div style="color:#555;font-size:11px">חלבון</div></div>
+      <div style="text-align:center"><div style="color:#2563eb;font-weight:bold" id="hCarbs">0g</div><div style="color:#555;font-size:11px">פחמ׳</div></div>
+      <div style="text-align:center"><div style="color:#d97706;font-weight:bold" id="hFat">0g</div><div style="color:#555;font-size:11px">שומן</div></div>
+      <div style="text-align:center"><div style="color:#666;font-weight:bold" id="hLeft">1900</div><div style="color:#555;font-size:11px">נותר</div></div>
     </div>
   </div>
 </div>
 
-<!-- HOME -->
+<!-- HOME SCREEN -->
 <div class="screen active" id="screen-home">
-  <div class="card" style="padding:11px" id="workoutCard">
-    <div class="flex jc-sb ai-c">
+  <!-- Workout card -->
+  <div class="card" style="padding:13px" id="workoutCard">
+    <div style="display:flex;justify-content:space-between;align-items:center">
       <div>
-        <div style="font-size:9px;color:#bbb;margin-bottom:2px">אימון היום</div>
-        <div id="workoutStatus" style="font-size:12px;color:#bbb">לא התחלת אימון</div>
+        <div style="font-size:12px;color:#555;font-weight:bold;margin-bottom:3px">אימון היום</div>
+        <div id="workoutStatus" style="font-size:14px;color:#888">לא התחלת אימון</div>
       </div>
       <div class="ring-wrap" id="workoutRingWrap" style="display:none">
-        <svg width="44" height="44">
-          <circle cx="22" cy="22" r="17" fill="none" stroke="#e0ddd6" stroke-width="5"/>
-          <circle cx="22" cy="22" r="17" fill="none" stroke="#ff6b35" stroke-width="5" stroke-linecap="round" id="workoutArc" style="stroke-dasharray:0 106.8;transition:stroke-dasharray 0.5s;transform:rotate(-90deg);transform-origin:center"/>
+        <svg width="48" height="48">
+          <circle cx="24" cy="24" r="18" fill="none" stroke="#ddd8d0" stroke-width="5"/>
+          <circle cx="24" cy="24" r="18" fill="none" stroke="#ff6b35" stroke-width="5" stroke-linecap="round" id="workoutArc" style="stroke-dasharray:0 113.1;transition:stroke-dasharray 0.5s;transform:rotate(-90deg);transform-origin:center"/>
         </svg>
-        <div class="ring-center"><span style="font-size:9px;font-weight:bold;color:#ff6b35" id="workoutRingPct">0%</span></div>
+        <div class="ring-center"><span style="font-size:10px;font-weight:bold;color:#ff6b35" id="workoutRingPct">0%</span></div>
       </div>
     </div>
-    <div class="flex gap8 mt8" id="workoutBtns">
-      <button class="btn-orange f2 w100" style="border-radius:8px" onclick="goToWorkout()">התחל אימון</button>
-      <button class="btn-light f1 w100" style="border-radius:8px" onclick="document.getElementById('freeWorkoutModal').classList.add('open')">חופשי +</button>
+    <div style="display:flex;gap:9px;margin-top:11px" id="workoutBtns">
+      <button class="btn-orange" style="flex:2" onclick="goToWorkout()">התחל אימון</button>
+      <button class="btn-light" style="flex:1" onclick="document.getElementById('freeWorkoutModal').classList.add('open')">חופשי +</button>
     </div>
   </div>
 
-  <div id="freeWorkoutSummary" style="display:none"></div>
+  <div id="freeWorkoutDisplay" style="display:none"></div>
 
-  <button class="btn-outline w100" style="border-radius:8px;margin-bottom:9px" onclick="openSummary()">📋 צור סיכום לשליחה לשי</button>
+  <button class="btn-outline" style="margin-bottom:11px" onclick="openSummary()">📋 סיכום לשליחה לשי</button>
 
+  <!-- Quick meals -->
   <div class="section-label">הוספה מהירה</div>
-  <div class="flex gap8 mb8" style="overflow-x:auto;padding-bottom:4px" id="quickMeals"></div>
+  <div style="display:flex;gap:9px;margin-bottom:12px;overflow-x:auto;padding-bottom:4px" id="quickMeals"></div>
 
+  <!-- Build meal button -->
+  <button class="btn-light" style="margin-bottom:13px;font-size:14px" onclick="openBuildMeal()">🍳 הרכב ארוחה חדשה</button>
+
+  <!-- Weight history -->
   <div id="weightHistorySection" style="display:none">
     <div class="section-label">היסטוריית משקל</div>
-    <div class="card" style="padding:9px 11px;margin-bottom:9px" id="weightHistoryList"></div>
+    <div class="card" style="padding:10px 13px;margin-bottom:11px" id="weightHistoryList"></div>
   </div>
 
-  <div id="logSection">
-    <div class="section-label" id="logLabel"></div>
-    <div id="logList"></div>
-  </div>
+  <!-- Log by meal -->
+  <div id="logByMeal"></div>
 </div>
 
-<!-- FOOD -->
+<!-- FOOD SCREEN -->
 <div class="screen" id="screen-food">
-  <input placeholder="🔍 חיפוש מזון..." id="foodSearch" class="mb8" oninput="renderFoodList()">
-  <div class="flex gap6 mb8" style="overflow-x:auto;padding-bottom:4px" id="catChips"></div>
+  <input placeholder="🔍 חיפוש מזון..." id="foodSearch" style="margin-bottom:10px" oninput="renderFoodList()">
+  <div style="display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;padding-bottom:4px" id="catChips"></div>
   <div id="foodList"></div>
-  <div class="card" style="padding:12px;margin-top:12px">
-    <div style="font-size:12px;color:#ff6b35;font-weight:bold;margin-bottom:9px">+ הוסף מזון חדש</div>
-    <input placeholder="שם המזון" id="nfName" class="mb6">
-    <div class="flex gap6 mb6">
-      <input type="number" placeholder="קלוריות" id="nfCal" style="flex:1">
+  <div class="card" style="padding:14px;margin-top:14px">
+    <div style="font-size:14px;color:#ff6b35;font-weight:bold;margin-bottom:11px">+ הוסף מזון חדש למאגר</div>
+    <input placeholder="שם המזון" id="nfName" style="margin-bottom:8px">
+    <div style="display:flex;gap:7px;margin-bottom:8px">
+      <input type="number" placeholder="קלוריות ל-100ג" id="nfCal" style="flex:1">
       <input type="number" placeholder="חלבון" id="nfProtein" style="flex:1">
     </div>
-    <div class="flex gap6 mb6">
+    <div style="display:flex;gap:7px;margin-bottom:8px">
       <input type="number" placeholder="פחמימות" id="nfCarbs" style="flex:1">
       <input type="number" placeholder="שומן" id="nfFat" style="flex:1">
     </div>
-    <select id="nfCat" class="mb8">
+    <select id="nfCat" style="margin-bottom:10px">
       <option value="חלבון">חלבון</option><option value="חלב">חלב</option>
       <option value="פחמימות">פחמימות</option><option value="ירקות">ירקות</option>
       <option value="פירות">פירות</option><option value="אגוזים">אגוזים</option>
       <option value="תיבול">תיבול</option><option value="שתייה">שתייה</option>
       <option value="תוספים">תוספים</option><option value="אחר">אחר</option>
     </select>
-    <button class="btn-orange w100" style="border-radius:8px" onclick="addNewFood()">הוסף למאגר</button>
+    <button class="btn-orange" onclick="addNewFood()">הוסף למאגר</button>
   </div>
 </div>
 
-<!-- WORKOUT -->
+<!-- WORKOUT SCREEN -->
 <div class="screen" id="screen-workout">
   <div id="wPick">
-    <div style="font-size:9px;color:#bbb;letter-spacing:2px;margin-bottom:16px;text-align:center">בחר אימון להיום</div>
+    <div style="font-size:12px;color:#555;font-weight:bold;letter-spacing:1px;margin-bottom:16px;text-align:center">בחר אימון להיום</div>
     <div id="workoutPicker"></div>
-    <div style="margin-top:12px">
-      <button class="btn-outline w100" style="border-radius:8px" onclick="document.getElementById('freeWorkoutModal').classList.add('open')">+ אימון חופשי (קרוספיט / ריצה / אחר)</button>
-    </div>
+    <button class="btn-outline" style="margin-top:12px" onclick="document.getElementById('freeWorkoutModal').classList.add('open')">+ אימון חופשי (קרוספיט / ריצה / אחר)</button>
   </div>
   <div id="wLog" style="display:none">
-    <div style="background:#f7f5f0;padding:13px 11px;border-bottom:0.5px solid #e0ddd6;position:sticky;top:0;z-index:10;margin:-12px -12px 8px">
-      <div class="flex jc-sb ai-c mb8">
+    <div id="wLogHeader" style="background:#f0ede6;padding:14px 12px;border-bottom:1.5px solid #d0ccc4;position:sticky;top:0;z-index:10;margin:-14px -14px 10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
         <div>
-          <div style="font-size:18px;font-weight:bold;letter-spacing:2px" id="wLogTitle"></div>
-          <div style="font-size:10px;color:#bbb" id="wLogSub"></div>
+          <div style="font-size:20px;font-weight:bold;letter-spacing:2px" id="wLogTitle"></div>
+          <div style="font-size:12px;color:#555;font-weight:bold" id="wLogSub"></div>
         </div>
         <div class="ring-wrap">
-          <svg width="44" height="44">
-            <circle cx="22" cy="22" r="17" fill="none" stroke="#e0ddd6" stroke-width="5"/>
-            <circle cx="22" cy="22" r="17" fill="none" stroke="#ff6b35" stroke-width="5" stroke-linecap="round" id="wLogArc" style="stroke-dasharray:0 106.8;transition:stroke-dasharray 0.3s;transform:rotate(-90deg);transform-origin:center"/>
+          <svg width="46" height="46">
+            <circle cx="23" cy="23" r="18" fill="none" stroke="#ddd8d0" stroke-width="5"/>
+            <circle cx="23" cy="23" r="18" fill="none" stroke="#ff6b35" stroke-width="5" stroke-linecap="round" id="wLogArc" style="stroke-dasharray:0 113.1;transition:stroke-dasharray 0.3s;transform:rotate(-90deg);transform-origin:center"/>
           </svg>
-          <div class="ring-center"><span style="font-size:9px;font-weight:bold;color:#ff6b35" id="wLogPct">0%</span></div>
+          <div class="ring-center"><span style="font-size:10px;font-weight:bold;color:#ff6b35" id="wLogPct">0%</span></div>
         </div>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="wLogBar" style="width:0%"></div></div>
     </div>
     <div id="wExercises"></div>
-    <button class="btn-orange w100 mt8" style="border-radius:8px" onclick="showWSum()">סיים וראה סיכום →</button>
+    <button class="btn-orange" style="margin-top:10px" onclick="showWSum()">סיים וראה סיכום →</button>
   </div>
   <div id="wSum" style="display:none">
-    <div style="background:#f7f5f0;padding:16px 11px;border-bottom:0.5px solid #e0ddd6;text-align:center;margin:-12px -12px 9px">
-      <div style="font-size:24px;font-weight:bold;letter-spacing:2px" id="wSumTitle"></div>
-      <div style="font-size:10px;color:#bbb" id="wSumSub"></div>
-      <div class="badge mt6" id="wSumBadge" style="background:#fff3ed;border:1px solid #ffb49a;color:#ff6b35"></div>
+    <div style="background:#f0ede6;padding:17px 12px;border-bottom:1.5px solid #d0ccc4;text-align:center;margin:-14px -14px 11px">
+      <div style="font-size:26px;font-weight:bold;letter-spacing:2px" id="wSumTitle"></div>
+      <div style="font-size:12px;color:#555;font-weight:bold" id="wSumSub"></div>
+      <div style="display:inline-block;background:#fff3ed;border:1.5px solid #ff6b35;color:#ff6b35;border-radius:20px;padding:5px 16px;font-size:13px;margin-top:9px;font-weight:bold" id="wSumBadge"></div>
     </div>
     <div id="wSumList"></div>
-    <button class="btn-orange w100 mt8" style="border-radius:8px" onclick="backToWLog()">← חזור</button>
-    <button class="btn-light w100 mt6" style="border-radius:8px" onclick="endWorkout()">סיים אימון</button>
+    <button class="btn-orange" style="margin-top:10px" onclick="backToWLog()">← חזור לתיעוד</button>
+    <button class="btn-light" style="margin-top:9px" onclick="endWorkout()">סיים אימון</button>
   </div>
 </div>
 
@@ -242,17 +282,12 @@ button:active{opacity:0.75}
 <script>
 const DAILY={cal:1900,protein:160};
 const CORE_IDS=["Plank","Dead Bug","Hollow Body Hold"];
-const CAT_COLORS={"חלבון":"#e74c3c","חלב":"#3498db","פחמימות":"#f39c12","ירקות":"#27ae60","פירות":"#9b59b6","אגוזים":"#e67e22","תיבול":"#1abc9c","שתייה":"#2980b9","תוספים":"#e91e63","אחר":"#aaa"};
-
-// Unit counts for countable foods (grams per unit)
-const UNIT_COUNTS={
-  "cherry_tomato":17,"almonds":2,"walnuts":7,"pecans":4,"hazelnuts":2,
-  "olives":5,"egg_whole":55,"egg_white":30,"peach":150,"nectarine":140,
-  "apple":180,"banana":120,"apricot":35,"kiwi":75,"pear":170
-};
+const CAT_COLORS={"חלבון":"#c0392b","חלב":"#2471a3","פחמימות":"#d68910","ירקות":"#1e8449","פירות":"#7d3c98","אגוזים":"#ca6f1e","תיבול":"#148f77","שתייה":"#1a5276","תוספים":"#cb4335","אחר":"#666"};
+const MEAL_TYPES=["בוקר","צהריים","ערב","לילה","נשנוש"];
+const UNIT_COUNTS={"cherry_tomato":17,"almonds":2,"walnuts":7,"pecans":4,"hazelnuts":2,"olives":5,"egg_whole":55,"egg_white":30,"peach":150,"nectarine":140,"apple":180,"banana":120,"apricot":35,"kiwi":75,"pear":170};
 
 const WORKOUTS={
-  A:{label:"A",full:"חזה + כתפיים + טריצפס",color:"#e74c3c",exercises:[
+  A:{label:"A",full:"חזה + כתפיים + טריצפס",color:"#c0392b",exercises:[
     {name:"Bench Press",sets:4,reps:"8-10",weight:40},
     {name:"Incline Press 30°",sets:3,reps:"10-12",weight:30},
     {name:"Overhead Press",sets:3,reps:"10",weight:20},
@@ -263,16 +298,16 @@ const WORKOUTS={
     {name:"Dead Bug",sets:3,reps:"10",weight:null},
     {name:"Hollow Body Hold",sets:2,reps:"30שנ",weight:null},
   ]},
-  B:{label:"B",full:"גב + ביצפס",color:"#8e44ad",exercises:[
+  B:{label:"B",full:"גב + ביצפס",color:"#6c3483",exercises:[
     {name:"Bent Over Row",sets:4,reps:"8-10",weight:40},
-    {name:"Single Arm Row",sets:3,reps:"10",weight:30},
+    {name:"Single Arm Row",sets:3,reps:"10",weight:20},
     {name:"Band Pull Apart",sets:3,reps:"20",weight:null},
     {name:"Bicep Curl",sets:3,reps:"12",weight:20},
     {name:"Dead Bug",sets:3,reps:"10",weight:null},
     {name:"Plank",sets:3,reps:"45שנ",weight:null},
     {name:"Hollow Body Hold",sets:2,reps:"30שנ",weight:null},
   ]},
-  C:{label:"C",full:"רגליים + ליבה",color:"#e67e22",exercises:[
+  C:{label:"C",full:"רגליים + ליבה",color:"#a04000",exercises:[
     {name:"Goblet Squat",sets:4,reps:"15",weight:10},
     {name:"Romanian Deadlift",sets:4,reps:"10",weight:40},
     {name:"Reverse Lunge",sets:3,reps:"10",weight:20},
@@ -341,36 +376,41 @@ const INITIAL_FOODS=[
 ];
 
 const INITIAL_MEALS=[
-  {id:"m1",name:"ארוחת בוקר",emoji:"🌅",items:[{foodId:"hafuch",grams:1},{foodId:"cottage_5",grams:80},{foodId:"tuna_oil",grams:45},{foodId:"bulgarian_5",grams:30},{foodId:"egg_white",grams:32},{foodId:"cucumber",grams:80},{foodId:"cherry_tomato",grams:90},{foodId:"buckwheat_cake",grams:13}]},
+  {id:"m1",name:"ארוחת בוקר",emoji:"🌅",items:[{foodId:"hafuch",grams:1},{foodId:"cottage_5",grams:80},{foodId:"tuna_oil",grams:45},{foodId:"bulgarian_5",grams:30},{foodId:"cucumber",grams:80},{foodId:"cherry_tomato",grams:90},{foodId:"buckwheat_cake",grams:13}]},
   {id:"m2",name:"צהריים עוף",emoji:"🍗",items:[{foodId:"chicken_breast",grams:200},{foodId:"buckwheat",grams:80},{foodId:"cucumber",grams:80},{foodId:"cherry_tomato",grams:80},{foodId:"dijon",grams:8},{foodId:"schug",grams:8}]},
   {id:"m3",name:"ארוחת לילה",emoji:"🌙",items:[{foodId:"yogurt_protein",grams:130},{foodId:"protein_powder",grams:25},{foodId:"pb_powder",grams:7},{foodId:"oats",grams:10}]},
   {id:"m4",name:"שייק חלבון",emoji:"🥤",items:[{foodId:"protein_powder",grams:33},{foodId:"oats",grams:15},{foodId:"pb_powder",grams:13},{foodId:"blueberries",grams:40}]},
 ];
 
-let foods=[],meals=[],foodLog=[],workout=null,freeWorkout=null,catFilter="הכל",currentFT="קרוספיט";
-let todayWeight=null,weightHistory=[];
+// STATE
+let foods=[],meals=[],foodLog=[],workout=null,freeWorkout=null,catFilter="הכל";
+let todayWeight=null,weightHistory=[],creatineDone=false;
+let buildMealType="בוקר",buildItems=[],buildSearchQ="";
+let currentFT="קרוספיט";
 const today=new Date().toDateString();
 
 function lsGet(k,fb){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb;}catch{return fb;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
 
 function loadAll(){
-  foods=lsGet("sh3_foods",INITIAL_FOODS);
-  meals=lsGet("sh3_meals",INITIAL_MEALS);
-  const ld=lsGet("sh3_log_date","");
-  foodLog=ld===today?lsGet("sh3_log",[]):[];
-  workout=lsGet("sh3_workout",null);
-  freeWorkout=lsGet("sh3_free_workout",null);
-  weightHistory=lsGet("sh3_weight_hist",[]);
-  const tw=lsGet("sh3_weight_today",null);
+  foods=lsGet("sh4_foods",INITIAL_FOODS);
+  meals=lsGet("sh4_meals",INITIAL_MEALS);
+  const ld=lsGet("sh4_log_date","");
+  foodLog=ld===today?lsGet("sh4_log",[]):[];
+  workout=lsGet("sh4_workout",null);
+  freeWorkout=lsGet("sh4_free_workout",null);
+  weightHistory=lsGet("sh4_weight_hist",[]);
+  const tw=lsGet("sh4_weight_today",null);
   todayWeight=tw?.date===today?tw.weight:null;
+  const cr=lsGet("sh4_creatine",null);
+  creatineDone=cr?.date===today?cr.done:false;
 }
 
-function saveLog(){lsSet("sh3_log",foodLog);lsSet("sh3_log_date",today);}
-function saveFoods(){lsSet("sh3_foods",foods);}
-function saveWorkout(){lsSet("sh3_workout",workout);}
-function saveFreeWorkoutLS(){lsSet("sh3_free_workout",freeWorkout);}
-function saveWH(){lsSet("sh3_weight_hist",weightHistory);}
+function saveLog(){lsSet("sh4_log",foodLog);lsSet("sh4_log_date",today);}
+function saveFoods(){lsSet("sh4_foods",foods);}
+function saveWorkoutLS(){lsSet("sh4_workout",workout);}
+function saveFWLS(){lsSet("sh4_free_workout",freeWorkout);}
+function saveWH(){lsSet("sh4_weight_hist",weightHistory);}
 
 const r1=n=>Math.round(n*10)/10;
 function calcN(food,grams){
@@ -384,17 +424,33 @@ function sumN(items){
     return{cal:r1(acc.cal+n.cal),protein:r1(acc.protein+n.protein),carbs:r1(acc.carbs+n.carbs),fat:r1(acc.fat+n.fat)};
   },{cal:0,protein:0,carbs:0,fat:0});
 }
-function now(){return new Date().toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});}
-function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2000);}
+function nowStr(){return new Date().toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});}
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2200);}
 
+// CREATINE
+function toggleCreatine(){
+  creatineDone=!creatineDone;
+  lsSet("sh4_creatine",{date:today,done:creatineDone});
+  renderCreatine();
+  showToast(creatineDone?"✓ קריאטין סומן!":"קריאטין הוסר");
+}
+function renderCreatine(){
+  const chk=document.getElementById("creatineCheck");
+  const st=document.getElementById("creatineStatus");
+  if(creatineDone){chk.textContent="✓";chk.classList.add("done");st.textContent="✓ לקחתי היום";}
+  else{chk.textContent="○";chk.classList.remove("done");st.textContent="לא סומן עדיין";}
+}
+
+// WEIGHT
 function saveWeight(){
   const v=parseFloat(document.getElementById("weightIn").value);if(isNaN(v))return;
-  todayWeight=v;lsSet("sh3_weight_today",{date:today,weight:v});
+  todayWeight=v;lsSet("sh4_weight_today",{date:today,weight:v});
   weightHistory=[{date:today,dateStr:new Date().toLocaleDateString("he-IL"),weight:v},...weightHistory.filter(e=>e.date!==today)].slice(0,30);
   saveWH();document.getElementById("weightIn").value="";
   showToast(`✓ ${v} ק"ג נשמר`);renderHeader();renderWeightHistory();
 }
 
+// HEADER
 function renderHeader(){
   const t=sumN(foodLog);
   const calPct=Math.min(100,Math.round((t.cal/DAILY.cal)*100));
@@ -406,143 +462,186 @@ function renderHeader(){
   document.getElementById("hFat").textContent=t.fat+"g";
   document.getElementById("hLeft").textContent=Math.max(0,DAILY.cal-t.cal);
   document.getElementById("proteinPct").textContent=protPct+"%";
-  const circ=2*Math.PI*22;
+  const circ=2*Math.PI*23;
   document.getElementById("proteinArc").style.strokeDasharray=`${(protPct/100)*circ} ${circ}`;
   const wd=document.getElementById("weightDisplay");
-  wd.textContent=todayWeight?`${todayWeight} ק"ג`:"לא הוכנס עדיין";
-  wd.style.color=todayWeight?"#16a34a":"#bbb";
+  wd.textContent=todayWeight?`${todayWeight} ק"ג`:"לא הוכנס";
+  wd.style.color=todayWeight?"#16a34a":"#888";
   document.getElementById("todayStr").textContent=new Date().toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long"});
 }
 
+// QUICK MEALS
 function renderQuickMeals(){
   const c=document.getElementById("quickMeals");c.innerHTML="";
   meals.forEach(meal=>{
     const mt=sumN(meal.items);
     const d=document.createElement("div");
-    d.style.cssText="background:#fff;border:0.5px solid #e0ddd6;border-radius:9px;padding:8px 10px;cursor:pointer;flex-shrink:0;min-width:90px";
-    d.innerHTML=`<div style="font-size:17px;margin-bottom:2px">${meal.emoji}</div><div style="font-size:9px;font-weight:bold;color:#1a1a2e;margin-bottom:2px">${meal.name}</div><div style="font-size:9px;color:#bbb">${mt.cal} קל׳</div><div style="font-size:9px;color:#16a34a">${mt.protein}g</div>`;
-    d.onclick=()=>{foodLog=[...foodLog,...meal.items.map(i=>({...i,time:now(),id:Date.now()+Math.random()}))];saveLog();renderAll();showToast(`✓ ${meal.name}`);};
+    d.style.cssText="background:#fff;border:1px solid #d0ccc4;border-radius:10px;padding:9px 12px;cursor:pointer;flex-shrink:0;min-width:100px";
+    d.innerHTML=`<div style="font-size:19px;margin-bottom:3px">${meal.emoji}</div><div style="font-size:11px;font-weight:bold;color:#1a1a1a;margin-bottom:2px">${meal.name}</div><div style="font-size:11px;color:#555">${mt.cal} קל׳</div><div style="font-size:11px;color:#16a34a;font-weight:bold">${mt.protein}g</div>`;
+    d.onclick=()=>{
+      const mealType=getMealTypeByTime();
+      foodLog=[...foodLog,...meal.items.map(i=>({...i,mealType,time:nowStr(),id:Date.now()+Math.random()}))];
+      saveLog();renderAll();showToast(`✓ ${meal.name}`);
+    };
     c.appendChild(d);
   });
 }
 
-function renderLog(){
-  const label=document.getElementById("logLabel");
-  const list=document.getElementById("logList");
-  if(!foodLog.length){label.textContent="";list.innerHTML='<div style="text-align:center;color:#bbb;padding:24px 0;font-size:12px">📋 יומן ריק — הוסף מזון</div>';return;}
-  label.textContent=`יומן היום (${foodLog.length})`;
-  const shown=[...foodLog].reverse().slice(0,8);
-  list.innerHTML=shown.map(item=>{
-    const food=foods.find(f=>f.id===item.foodId);if(!food)return"";
-    const n=calcN(food,item.grams);
-    const dot=CAT_COLORS[food.category]||"#aaa";
-    const est=item.estimated?'<span style="color:#d97706;font-size:9px"> ⚠️הערכה</span>':"";
-    return`<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:#fff;border-radius:8px;margin-bottom:5px;border:0.5px solid #e0ddd6">
-      <div style="width:6px;height:6px;border-radius:50%;background:${dot};flex-shrink:0"></div>
-      <div style="flex:1"><div style="font-size:12px;color:#1a1a2e">${food.name}${est} <span style="color:#bbb">${food.unit==="יחידה"?item.grams+"יח׳":item.grams+"ג"}</span></div><div style="font-size:10px;color:#bbb">${item.time} · ${n.cal}קל׳ · ${n.protein}g</div></div>
-      <button onclick="removeLog('${item.id}')" style="background:none;border:none;color:#e74c3c;font-size:14px;cursor:pointer">✕</button>
-    </div>`;
-  }).join("");
-  if(foodLog.length>8)list.innerHTML+=`<div style="text-align:center;font-size:10px;color:#bbb;padding:4px">ועוד ${foodLog.length-8}...</div>`;
+function getMealTypeByTime(){
+  const h=new Date().getHours();
+  if(h<11)return"בוקר";
+  if(h<15)return"צהריים";
+  if(h<20)return"ערב";
+  return"לילה";
+}
+
+// LOG BY MEAL
+function renderLogByMeal(){
+  const container=document.getElementById("logByMeal");
+  if(!foodLog.length){container.innerHTML='<div style="text-align:center;color:#888;padding:28px 0;font-size:14px">📋 יומן ריק — הוסף מזון</div>';return;}
+  
+  const grouped={};
+  MEAL_TYPES.forEach(t=>grouped[t]=[]);
+  grouped["ללא סיווג"]=[];
+  foodLog.forEach(item=>{
+    const mt=item.mealType||"ללא סיווג";
+    if(!grouped[mt])grouped[mt]=[];
+    grouped[mt].push(item);
+  });
+
+  const mealColors={"בוקר":"#f97316","צהריים":"#16a34a","ערב":"#2563eb","לילה":"#7c3aed","נשנוש":"#d97706","ללא סיווג":"#888"};
+  
+  let html="";
+  [...MEAL_TYPES,"ללא סיווג"].forEach(type=>{
+    const items=grouped[type];
+    if(!items||!items.length)return;
+    const mealTotals=sumN(items);
+    const color=mealColors[type]||"#888";
+    html+=`<div class="meal-section">
+      <div class="meal-section-header" style="background:${color}">
+        ${type} · ${mealTotals.cal} קל׳ · ${mealTotals.protein}g חלבון
+      </div>
+      <div style="background:#fff;border:1px solid #d0ccc4;border-radius:0 0 10px 10px;overflow:hidden">`;
+    items.forEach(item=>{
+      const food=foods.find(f=>f.id===item.foodId);if(!food)return;
+      const n=calcN(food,item.grams);
+      const dot=CAT_COLORS[food.category]||"#aaa";
+      const est=item.estimated?'<span style="color:#d97706;font-size:11px"> ⚠️</span>':"";
+      html+=`<div class="log-item">
+        <div style="width:8px;height:8px;border-radius:50%;background:${dot};flex-shrink:0"></div>
+        <div style="flex:1">
+          <div style="font-size:14px;color:#1a1a1a;font-weight:bold">${food.name}${est} <span style="color:#666;font-weight:normal">${food.unit==="יחידה"?item.grams+"יח׳":item.grams+"ג"}</span></div>
+          <div style="font-size:12px;color:#555">${item.time} · ${n.cal} קל׳ · ${n.protein}g חלבון</div>
+        </div>
+        <button onclick="removeLog('${item.id}')" style="background:none;border:none;color:#c0392b;font-size:16px;cursor:pointer;padding:0 4px">✕</button>
+      </div>`;
+    });
+    html+="</div></div>";
+  });
+  container.innerHTML=html;
 }
 
 function removeLog(id){foodLog=foodLog.filter(i=>String(i.id)!==String(id));saveLog();renderAll();}
 
+// WEIGHT HISTORY
 function renderWeightHistory(){
   const sec=document.getElementById("weightHistorySection");
   if(weightHistory.length<2){sec.style.display="none";return;}
   sec.style.display="block";
   document.getElementById("weightHistoryList").innerHTML=weightHistory.slice(0,5).map((e,i)=>`
-    <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:0.5px solid #e0ddd6;font-size:11px">
-      <span style="color:#bbb">${e.dateStr}</span>
-      <span style="color:${i===0?"#16a34a":"#1a1a2e"};font-weight:${i===0?"bold":"normal"}">${e.weight} ק"ג</span>
+    <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f0ece6;font-size:13px">
+      <span style="color:#555">${e.dateStr}</span>
+      <span style="color:${i===0?"#16a34a":"#1a1a1a"};font-weight:${i===0?"bold":"normal"}">${e.weight} ק"ג</span>
     </div>`).join("");
 }
 
-function renderFreeWorkoutSummary(){
-  const sec=document.getElementById("freeWorkoutSummary");
-  if(!freeWorkout){sec.style.display="none";return;}
-  sec.style.display="block";
-  const fw=freeWorkout;
-  sec.innerHTML=`<div class="card free-workout-banner" style="margin-bottom:8px">
-    <div style="font-size:10px;color:#92400e;font-weight:bold;margin-bottom:4px">💪 ${fw.type} — היום</div>
-    <div style="font-size:11px;color:#92400e">
-      ${fw.cal?`${fw.cal} קל׳ אקטיביות`:""}
-      ${fw.hr?` · ${fw.hr} BPM`:""}
-      ${fw.time?` · ${fw.time} דקות`:""}
-      ${fw.dist?` · ${fw.dist} ק"מ`:""}
-    </div>
-    ${fw.wod?`<div style="font-size:10px;color:#92400e;margin-top:4px;line-height:1.5">${fw.wod}</div>`:""}
-    <button onclick="clearFreeWorkout()" style="background:none;border:none;color:#e74c3c;font-size:10px;cursor:pointer;margin-top:4px">מחק ✕</button>
+// BUILD MEAL
+function openBuildMeal(){buildItems=[];buildSearchQ="";document.getElementById("buildSearch").value="";document.getElementById("buildMealModal").classList.add("open");renderBuildList();renderBuildSelected();}
+function closeBuildMeal(){document.getElementById("buildMealModal").classList.remove("open");buildItems=[];}
+function setMealType(type,btn){
+  buildMealType=type;
+  document.querySelectorAll("#buildMealModal .chip").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+}
+function renderBuildList(){
+  const q=document.getElementById("buildSearch").value;
+  const filtered=foods.filter(f=>f.name.includes(q)||f.category.includes(q)).slice(0,20);
+  document.getElementById("buildFoodList").innerHTML=filtered.map(food=>{
+    const dot=CAT_COLORS[food.category]||"#aaa";
+    const isCountable=UNIT_COUNTS[food.id]!==undefined;
+    return`<div style="display:flex;align-items:center;gap:7px;padding:8px 10px;background:#fff;border-radius:8px;margin-bottom:6px;border:1px solid #d0ccc4">
+      <div style="width:7px;height:7px;border-radius:50%;background:${dot};flex-shrink:0"></div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:bold;color:#1a1a1a">${food.name}</div><div style="font-size:11px;color:#555">${food.unit==="יחידה"?"ליח׳":isCountable?`יח׳=${UNIT_COUNTS[food.id]}ג`:"ל-100ג"}: ${food.cal}קל׳</div></div>
+      <input type="number" id="bgi_${food.id}" style="width:55px;text-align:center;padding:5px;font-size:12px" placeholder="${food.unit==="יחידה"?"יח׳":isCountable?"יח׳":"ג"}">
+      <button onclick="addToBuild('${food.id}')" style="background:#ff6b35;color:white;border-radius:7px;padding:5px 10px;font-size:15px;border:none;cursor:pointer;font-weight:bold">+</button>
+    </div>`;
+  }).join("");
+}
+function addToBuild(id){
+  const inp=document.getElementById("bgi_"+id);if(!inp)return;
+  let g=parseFloat(inp.value);if(!g||g<=0)return;
+  const food=foods.find(f=>f.id===id);
+  if(food&&food.unit!=="יחידה"&&UNIT_COUNTS[id])g=g*UNIT_COUNTS[id];
+  buildItems=[...buildItems,{foodId:id,grams:g,id:Date.now()+Math.random()}];
+  inp.value="";renderBuildSelected();showToast("✓ נוסף לארוחה");
+}
+function removeBuildItem(id){buildItems=buildItems.filter(i=>String(i.id)!==String(id));renderBuildSelected();}
+function renderBuildSelected(){
+  const el=document.getElementById("buildSelectedItems");
+  if(!buildItems.length){el.innerHTML="";return;}
+  const t=sumN(buildItems);
+  el.innerHTML=`<div style="background:#fff3ed;border:1.5px solid #ff6b35;border-radius:9px;padding:10px 12px">
+    <div style="font-size:13px;font-weight:bold;color:#ff6b35;margin-bottom:7px">ארוחת ${buildMealType} · ${t.cal} קל׳ · ${t.protein}g חלבון</div>
+    ${buildItems.map(item=>{const food=foods.find(f=>f.id===item.foodId);if(!food)return"";return`<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-bottom:1px solid #ffe4cc">
+      <span style="color:#1a1a1a">${food.name} ${food.unit==="יחידה"?item.grams+"יח׳":item.grams+"ג"}</span>
+      <button onclick="removeBuildItem('${item.id}')" style="background:none;border:none;color:#c0392b;cursor:pointer;font-size:13px">✕</button>
+    </div>`;}).join("")}
   </div>`;
 }
-
-function clearFreeWorkout(){freeWorkout=null;saveFreeWorkoutLS();renderFreeWorkoutSummary();}
-
-// Free workout type selector
-function setFT(type){
-  currentFT=type;
-  ["ftCF","ftRun","ftOther"].forEach(id=>document.getElementById(id).classList.remove("active"));
-  const map={"קרוספיט":"ftCF","ריצה":"ftRun","אחר":"ftOther"};
-  document.getElementById(map[type]).classList.add("active");
+function saveBuildMeal(){
+  if(!buildItems.length){showToast("הוסף פריטים קודם");return;}
+  const time=nowStr();
+  foodLog=[...foodLog,...buildItems.map(i=>({...i,mealType:buildMealType,time}))];
+  saveLog();closeBuildMeal();renderAll();showToast(`✓ ארוחת ${buildMealType} נוספה`);
 }
 
-function closeFreeWorkout(e){if(e.target===document.getElementById("freeWorkoutModal"))document.getElementById("freeWorkoutModal").classList.remove("open");}
-
-function saveFreeWorkout(){
-  freeWorkout={
-    type:currentFT,
-    cal:document.getElementById("fwCal").value||null,
-    hr:document.getElementById("fwHR").value||null,
-    time:document.getElementById("fwTime").value||null,
-    dist:document.getElementById("fwDist").value||null,
-    wod:document.getElementById("fwWOD").value||null,
-  };
-  saveFreeWorkoutLS();
-  document.getElementById("freeWorkoutModal").classList.remove("open");
-  ["fwCal","fwHR","fwTime","fwDist","fwWOD"].forEach(id=>document.getElementById(id).value="");
-  showToast(`✓ ${currentFT} נשמר`);
-  renderFreeWorkoutSummary();renderAll();
-}
-
+// FOOD LIST
 function renderCatChips(){
   const cats=["הכל",...new Set(foods.map(f=>f.category))];
   document.getElementById("catChips").innerHTML=cats.map(c=>`<button class="chip${catFilter===c?" active":""}" onclick="setCat('${c}')">${c}</button>`).join("");
 }
 function setCat(c){catFilter=c;renderFoodList();renderCatChips();}
-
 function renderFoodList(){
   const q=document.getElementById("foodSearch").value;
   const filtered=foods.filter(f=>(catFilter==="הכל"||f.category===catFilter)&&(f.name.includes(q)||f.category.includes(q)));
+  const mealType=getMealTypeByTime();
   document.getElementById("foodList").innerHTML=filtered.map(food=>{
     const dot=CAT_COLORS[food.category]||"#aaa";
-    const isCountable=UNIT_COUNTS[food.id]!==undefined||food.unit==="יחידה";
-    const gramsPerUnit=UNIT_COUNTS[food.id];
-    const unitLabel=food.unit==="יחידה"?"יח׳":gramsPerUnit?"יחידות":"ג";
-    return`<div style="display:flex;align-items:center;gap:7px;padding:8px 10px;background:#fff;border-radius:8px;margin-bottom:5px;border:0.5px solid #e0ddd6">
-      <div style="width:6px;height:6px;border-radius:50%;background:${dot};flex-shrink:0"></div>
+    const isCountable=UNIT_COUNTS[food.id]!==undefined;
+    return`<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fff;border-radius:9px;margin-bottom:7px;border:1px solid #d0ccc4">
+      <div style="width:8px;height:8px;border-radius:50%;background:${dot};flex-shrink:0"></div>
       <div style="flex:1">
-        <div style="font-size:12px;font-weight:bold;color:#1a1a2e">${food.name}</div>
-        <div style="font-size:10px;color:#bbb">${food.unit==="יחידה"?"ליח׳":gramsPerUnit?`יחידה=${gramsPerUnit}ג | ל-100ג`:"ל-100ג"}: ${food.cal}קל׳ · ${food.protein}g</div>
+        <div style="font-size:14px;font-weight:bold;color:#1a1a1a">${food.name}</div>
+        <div style="font-size:12px;color:#555">${food.unit==="יחידה"?"ליח׳":isCountable?`יח׳=${UNIT_COUNTS[food.id]}ג | ל-100ג`:"ל-100ג"}: ${food.cal}קל׳ · ${food.protein}g חלבון</div>
       </div>
-      <input type="number" id="gi_${food.id}" style="width:52px;text-align:center;padding:4px;font-size:11px" placeholder="${unitLabel}" onkeydown="if(event.key==='Enter')addFoodToLog('${food.id}',false)">
-      <div style="display:flex;flex-direction:column;gap:3px">
-        <button onclick="addFoodToLog('${food.id}',false)" style="background:#ff6b35;color:white;border-radius:6px;padding:4px 8px;font-size:13px;border:none;cursor:pointer;line-height:1">+</button>
-        <button onclick="addFoodToLog('${food.id}',true)" style="background:#fef3c7;color:#92400e;border-radius:6px;padding:2px 5px;font-size:9px;border:0.5px solid #fcd34d;cursor:pointer;line-height:1.3" title="הוסף כהערכה">⚠️</button>
+      <div style="display:flex;flex-direction:column;gap:4px;align-items:center">
+        <input type="number" id="gi_${food.id}" style="width:55px;text-align:center;padding:5px;font-size:13px" placeholder="${food.unit==="יחידה"?"יח׳":isCountable?"יח׳":"ג"}" onkeydown="if(event.key==='Enter')addFoodToLog('${food.id}',false,'${mealType}')">
+        <div style="display:flex;gap:4px">
+          <button onclick="addFoodToLog('${food.id}',false,'${mealType}')" style="background:#ff6b35;color:white;border-radius:7px;padding:5px 10px;font-size:15px;border:none;cursor:pointer;font-weight:bold">+</button>
+          <button onclick="addFoodToLog('${food.id}',true,'${mealType}')" style="background:#fef3c7;color:#92400e;border-radius:7px;padding:4px 7px;font-size:11px;border:1.5px solid #fcd34d;cursor:pointer;font-weight:bold" title="הוסף כהערכה">⚠️</button>
+        </div>
       </div>
     </div>`;
   }).join("");
 }
-
-function addFoodToLog(id,estimated){
+function addFoodToLog(id,estimated,mealType){
   const inp=document.getElementById("gi_"+id);if(!inp)return;
   let g=parseFloat(inp.value);if(!g||g<=0)return;
   const food=foods.find(f=>f.id===id);
-  if(food&&food.unit!=="יחידה"&&UNIT_COUNTS[id]){g=g*UNIT_COUNTS[id];}
-  foodLog=[...foodLog,{foodId:id,grams:g,time:now(),id:Date.now(),estimated:estimated||false}];
+  if(food&&food.unit!=="יחידה"&&UNIT_COUNTS[id])g=g*UNIT_COUNTS[id];
+  foodLog=[...foodLog,{foodId:id,grams:g,mealType:mealType||getMealTypeByTime(),time:nowStr(),id:Date.now(),estimated:estimated||false}];
   saveLog();inp.value="";renderAll();showToast(estimated?"⚠️ נוסף כהערכה":"✓ נוסף");
 }
-
 function addNewFood(){
   const name=document.getElementById("nfName").value;
   const cal=parseFloat(document.getElementById("nfCal").value);
@@ -553,43 +652,50 @@ function addNewFood(){
   renderFoodList();showToast(`✓ ${name} נוסף`);
 }
 
+// FREE WORKOUT
+function setFT(type,btn){
+  currentFT=type;
+  document.querySelectorAll("#freeWorkoutModal .chip").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+}
+function saveFreeWorkout(){
+  freeWorkout={type:currentFT,cal:document.getElementById("fwCal").value||null,hr:document.getElementById("fwHR").value||null,time:document.getElementById("fwTime").value||null,dist:document.getElementById("fwDist").value||null,wod:document.getElementById("fwWOD").value||null};
+  saveFWLS();document.getElementById("freeWorkoutModal").classList.remove("open");
+  ["fwCal","fwHR","fwTime","fwDist","fwWOD"].forEach(id=>document.getElementById(id).value="");
+  showToast(`✓ ${currentFT} נשמר`);renderAll();
+}
+function renderFreeWorkoutDisplay(){
+  const sec=document.getElementById("freeWorkoutDisplay");
+  if(!freeWorkout){sec.style.display="none";return;}
+  const fw=freeWorkout;
+  sec.style.display="block";
+  sec.innerHTML=`<div style="background:#fef9c3;border:1.5px solid #fde047;border-radius:10px;padding:11px 13px;margin-bottom:11px">
+    <div style="font-size:14px;font-weight:bold;color:#713f12;margin-bottom:4px">💪 ${fw.type} — היום</div>
+    <div style="font-size:13px;color:#713f12">${fw.cal?`${fw.cal} קל׳`:""} ${fw.hr?`· ${fw.hr} BPM`:""} ${fw.time?`· ${fw.time} דק׳`:""} ${fw.dist?`· ${fw.dist} ק"מ`:""}</div>
+    ${fw.wod?`<div style="font-size:12px;color:#713f12;margin-top:5px;line-height:1.5">${fw.wod}</div>`:""}
+    <button onclick="freeWorkout=null;saveFWLS();renderAll();" style="background:none;border:none;color:#c0392b;font-size:12px;cursor:pointer;margin-top:5px;font-weight:bold">מחק ✕</button>
+  </div>`;
+}
+
+// WORKOUT
+const CORE_IDS_SET=new Set(CORE_IDS);
 function renderWorkoutPicker(){
   document.getElementById("workoutPicker").innerHTML=Object.entries(WORKOUTS).map(([key,w])=>`
-    <div onclick="startWorkout('${key}')" style="background:#fff;border:1.5px solid ${w.color};border-radius:11px;padding:14px 16px;margin-bottom:9px;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
-      <div>
-        <div style="font-size:19px;font-weight:bold;letter-spacing:2px;color:${w.color}">אימון ${key}</div>
-        <div style="font-size:11px;color:#bbb;margin-top:2px">${w.full}</div>
-        <div style="font-size:10px;color:#bbb;margin-top:3px">${w.exercises.length} תרגילים · ${w.exercises.reduce((a,e)=>a+e.sets,0)} סטים</div>
-      </div>
-      <div style="font-size:40px;font-weight:bold;color:${w.color};opacity:0.15">${key}</div>
+    <div onclick="startWorkout('${key}')" style="background:#fff;border:2px solid ${w.color};border-radius:12px;padding:15px 17px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+      <div><div style="font-size:20px;font-weight:bold;letter-spacing:2px;color:${w.color}">אימון ${key}</div><div style="font-size:13px;color:#555;font-weight:bold;margin-top:3px">${w.full}</div><div style="font-size:12px;color:#888;margin-top:4px">${w.exercises.length} תרגילים · ${w.exercises.reduce((a,e)=>a+e.sets,0)} סטים</div></div>
+      <div style="font-size:44px;font-weight:bold;color:${w.color};opacity:0.12">${key}</div>
     </div>`).join("");
 }
 
 function startWorkout(type){
-  workout={type,sets:WORKOUTS[type].exercises.map(ex=>({name:ex.name,targetSets:ex.sets,targetReps:ex.reps,defaultWeight:ex.weight,setData:Array.from({length:ex.sets},()=>({weight:ex.weight??"",reps:"",done:false}))}))};
-  saveWorkout();showWLog();renderAll();
+  workout={type,sets:WORKOUTS[type].exercises.map(ex=>({name:ex.name,targetSets:ex.sets,targetReps:ex.reps,defaultWeight:ex.weight,note:"",setData:Array.from({length:ex.sets},()=>({weight:ex.weight??"",reps:"",done:false}))}))};
+  saveWorkoutLS();showWLog();renderAll();
 }
 
-function showWLog(){
-  document.getElementById("wPick").style.display="none";
-  document.getElementById("wLog").style.display="block";
-  document.getElementById("wSum").style.display="none";
-  renderWLog();
-}
-function showWSum(){
-  document.getElementById("wPick").style.display="none";
-  document.getElementById("wLog").style.display="none";
-  document.getElementById("wSum").style.display="block";
-  renderWSum();
-}
+function showWLog(){document.getElementById("wPick").style.display="none";document.getElementById("wLog").style.display="block";document.getElementById("wSum").style.display="none";renderWLog();}
+function showWSum(){document.getElementById("wPick").style.display="none";document.getElementById("wLog").style.display="none";document.getElementById("wSum").style.display="block";renderWSum();}
 function backToWLog(){showWLog();}
-function endWorkout(){
-  workout=null;saveWorkout();
-  document.getElementById("wPick").style.display="block";
-  document.getElementById("wLog").style.display="none";
-  document.getElementById("wSum").style.display="none";
-  switchTab("home");renderAll();
-}
+function endWorkout(){workout=null;saveWorkoutLS();document.getElementById("wPick").style.display="block";document.getElementById("wLog").style.display="none";document.getElementById("wSum").style.display="none";switchTab("home");renderAll();}
 
 function getWStats(){
   if(!workout)return{done:0,total:0,pct:0};
@@ -607,40 +713,53 @@ function renderWLog(){
   document.getElementById("wLogPct").textContent=pct+"%";
   document.getElementById("wLogBar").style.width=pct+"%";
   document.getElementById("wLogBar").style.background=w.color;
-  const circ=2*Math.PI*17;
+  const circ=2*Math.PI*18;
   const arc=document.getElementById("wLogArc");
   arc.style.strokeDasharray=`${(pct/100)*circ} ${circ}`;
   arc.style.stroke=w.color;
 
   let prevIsCore=false;
   document.getElementById("wExercises").innerHTML=workout.sets.map((ex,ei)=>{
-    const isCore=CORE_IDS.includes(ex.name);
+    const isCore=CORE_IDS_SET.has(ex.name);
     const showBanner=isCore&&!prevIsCore&&ei>0;
     prevIsCore=isCore;
     const allDone=ex.setData.every(s=>s.done);
     const setsHTML=ex.setData.map((s,si)=>`
-      <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;padding:7px 9px;background:#f7f5f0;border-radius:7px;border:0.5px solid ${s.done?w.color+"66":"#e0ddd6"}">
-        <div style="font-size:9px;color:#bbb;min-width:30px;text-align:center">סט ${si+1}</div>
-        ${ex.defaultWeight!==null?`<div style="flex:1"><div style="font-size:8px;color:#bbb;text-align:center;margin-bottom:1px">משקל</div><input type="number" value="${s.weight}" placeholder="${ex.defaultWeight||"—"}" onchange="updSet(${ei},${si},'weight',this.value)" style="text-align:center;padding:4px;font-size:11px;width:100%;background:#fff"></div>`:""}
-        <div style="flex:1"><div style="font-size:8px;color:#bbb;text-align:center;margin-bottom:1px">חזרות</div><input type="number" value="${s.reps}" placeholder="${ex.targetReps.split("-")[0]}" onchange="updSet(${ei},${si},'reps',this.value)" style="text-align:center;padding:4px;font-size:11px;width:100%;background:#fff"></div>
-        <button onclick="togDone(${ei},${si})" style="background:${s.done?"#16a34a":"#fff"};border:1.5px solid ${s.done?"#16a34a":"#e0ddd6"};border-radius:50%;width:28px;height:28px;color:white;font-size:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer">${s.done?"✓":"<span style='color:#bbb'>○</span>"}</button>
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:7px;padding:8px 10px;background:#f8f5f0;border-radius:8px;border:1px solid ${s.done?w.color+"55":"#d0ccc4"}">
+        <div style="font-size:11px;color:#555;font-weight:bold;min-width:34px;text-align:center">סט ${si+1}</div>
+        ${ex.defaultWeight!==null?`<div style="flex:1"><div style="font-size:10px;color:#555;font-weight:bold;text-align:center;margin-bottom:2px">משקל</div><input type="number" value="${s.weight}" placeholder="${ex.defaultWeight||"—"}" onchange="updSet(${ei},${si},'weight',this.value)" style="text-align:center;padding:5px;font-size:13px;width:100%;background:#fff"></div>`:""}
+        <div style="flex:1"><div style="font-size:10px;color:#555;font-weight:bold;text-align:center;margin-bottom:2px">חזרות</div><input type="number" value="${s.reps}" placeholder="${ex.targetReps.split("-")[0]}" onchange="updSet(${ei},${si},'reps',this.value)" style="text-align:center;padding:5px;font-size:13px;width:100%;background:#fff"></div>
+        <button onclick="togDone(${ei},${si})" style="background:${s.done?"#16a34a":"#fff"};border:2px solid ${s.done?"#16a34a":"#c8c4bc"};border-radius:50%;width:32px;height:32px;color:${s.done?"white":"#bbb"};font-size:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:bold">${s.done?"✓":"○"}</button>
       </div>`).join("");
     return`${showBanner?'<div class="core-banner">🔥 בלוק ליבה</div>':""}
-      <div style="background:#fff;border:0.5px solid ${allDone?w.color+"66":"#e0ddd6"};border-radius:9px;margin-bottom:7px;overflow:hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-bottom:0.5px solid #f0ece6">
-          <div><div style="font-size:13px;font-weight:bold;color:${w.color}">${ex.name}</div><div style="font-size:9px;color:#bbb">${ex.targetSets} × ${ex.targetReps}${ex.defaultWeight?` | ${ex.defaultWeight}ק"ג`:""}</div></div>
-          <div style="font-size:16px">${allDone?"✅":"⏳"}</div>
+      <div style="background:#fff;border:1px solid ${allDone?w.color+"66":"#d0ccc4"};border-radius:11px;margin-bottom:9px;overflow:hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 13px;border-bottom:1px solid #f0ece6">
+          <div><div style="font-size:15px;font-weight:bold;color:${w.color}">${ex.name}</div><div style="font-size:12px;color:#555;font-weight:bold">${ex.targetSets} × ${ex.targetReps}${ex.defaultWeight?` | ${ex.defaultWeight}ק"ג`:""}</div></div>
+          <div style="font-size:18px">${allDone?"✅":"⏳"}</div>
         </div>
-        <div style="padding:7px 10px">${setsHTML}</div>
+        <div style="padding:9px 11px">
+          ${setsHTML}
+          <div style="margin-top:5px">
+            <textarea placeholder="הערה (אופציונלי) — למשל: עברתי למשקל אחר, כאב בכתף..." rows="2" style="font-size:12px;resize:none;color:#444;background:#fafaf8" onchange="updNote(${ei},this.value)">${ex.note||""}</textarea>
+          </div>
+        </div>
       </div>`;
   }).join("");
 }
 
-function updSet(ei,si,field,val){workout.sets[ei].setData[si][field]=val;saveWorkout();updateWProgress();}
-function togDone(ei,si){workout.sets[ei].setData[si].done=!workout.sets[ei].setData[si].done;saveWorkout();renderWLog();updateWProgress();renderAll();}
+function updSet(ei,si,field,val){
+  if(workout&&workout.sets[ei]){workout.sets[ei].setData[si][field]=val;saveWorkoutLS();updateWProgress();}
+}
+function updNote(ei,val){
+  if(workout&&workout.sets[ei]){workout.sets[ei].note=val;saveWorkoutLS();}
+}
+function togDone(ei,si){
+  if(workout&&workout.sets[ei]){workout.sets[ei].setData[si].done=!workout.sets[ei].setData[si].done;saveWorkoutLS();renderWLog();updateWProgress();renderWorkoutCard();}
+}
 function updateWProgress(){
+  if(!workout)return;
   const{pct}=getWStats(),w=WORKOUTS[workout.type];
-  const circ=2*Math.PI*17;
+  const circ=2*Math.PI*18;
   document.getElementById("wLogPct").textContent=pct+"%";
   document.getElementById("wLogBar").style.width=pct+"%";
   document.getElementById("wLogArc").style.strokeDasharray=`${(pct/100)*circ} ${circ}`;
@@ -662,41 +781,41 @@ function renderWSum(){
   document.getElementById("wSumBadge").textContent=`✓ ${done}/${total} סטים`;
   let prevIsCore=false;
   document.getElementById("wSumList").innerHTML=workout.sets.map((ex,ei)=>{
-    const isCore=CORE_IDS.includes(ex.name),showBanner=isCore&&!prevIsCore&&ei>0;
+    const isCore=CORE_IDS_SET.has(ex.name),showBanner=isCore&&!prevIsCore&&ei>0;
     prevIsCore=isCore;
     const prog=getProg(ex);
     const rows=ex.setData.map((s,si)=>`
-      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:0.5px solid #f0ece6;font-size:11px">
-        <span style="color:#bbb">סט ${si+1}</span>
-        <span style="color:#1a1a2e">${s.done?(s.weight?s.weight+' ק"ג':"גוף")+(s.reps?" × "+s.reps:"")+" ✅":'<span style="color:#bbb">לא הושלם</span>'}</span>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0ece6;font-size:13px">
+        <span style="color:#555;font-weight:bold">סט ${si+1}</span>
+        <span style="color:#1a1a1a">${s.done?(s.weight?s.weight+' ק"ג':"גוף")+(s.reps?" × "+s.reps:"")+" ✅":'<span style="color:#aaa">לא הושלם</span>'}</span>
       </div>`).join("");
     return`${showBanner?'<div class="core-banner">🔥 בלוק ליבה</div>':""}
-      <div style="background:#fff;border:0.5px solid #e0ddd6;border-radius:9px;margin-bottom:7px;padding:10px 12px">
-        <div style="font-size:13px;font-weight:bold;color:${w.color};margin-bottom:6px;border-bottom:0.5px solid #f0ece6;padding-bottom:5px">${ex.name}</div>
+      <div style="background:#fff;border:1px solid #d0ccc4;border-radius:10px;margin-bottom:9px;padding:11px 13px">
+        <div style="font-size:15px;font-weight:bold;color:${w.color};margin-bottom:7px;border-bottom:1px solid #f0ece6;padding-bottom:5px">${ex.name}</div>
         ${rows}
-        ${prog?`<div style="background:#fff3ed;border:0.5px solid #ffb49a;border-radius:6px;padding:7px 9px;margin-top:8px;font-size:11px;color:#c2410c">${prog}</div>`:""}
+        ${ex.note?`<div style="background:#fff8f0;border:1px solid #ffe4cc;border-radius:7px;padding:7px 10px;margin-top:8px;font-size:12px;color:#664">📝 ${ex.note}</div>`:""}
+        ${prog?`<div style="background:#fff3ed;border:1.5px solid #ff6b35;border-radius:7px;padding:8px 10px;margin-top:8px;font-size:13px;color:#c2410c;font-weight:bold">${prog}</div>`:""}
       </div>`;
   }).join("");
 }
 
 function renderWorkoutCard(){
   if(!workout&&!freeWorkout){
-    document.getElementById("workoutStatus").innerHTML='<span style="color:#bbb;font-size:12px">לא התחלת אימון</span>';
+    document.getElementById("workoutStatus").innerHTML='<span style="color:#888;font-size:14px">לא התחלת אימון</span>';
     document.getElementById("workoutRingWrap").style.display="none";
-    document.getElementById("workoutBtns").innerHTML=`<button class="btn-orange f2 w100" style="border-radius:8px" onclick="goToWorkout()">התחל אימון</button><button class="btn-light f1 w100" style="border-radius:8px" onclick="document.getElementById('freeWorkoutModal').classList.add('open')">חופשי +</button>`;
+    document.getElementById("workoutBtns").innerHTML=`<button class="btn-orange" style="flex:2" onclick="goToWorkout()">התחל אימון</button><button class="btn-light" style="flex:1" onclick="document.getElementById('freeWorkoutModal').classList.add('open')">חופשי +</button>`;
     return;
   }
   if(workout){
     const w=WORKOUTS[workout.type],{done,total,pct}=getWStats();
-    document.getElementById("workoutStatus").innerHTML=`<span style="color:${w.color};font-size:13px;font-weight:bold">${w.label} — ${w.full}</span><br><span style="font-size:10px;color:#bbb">${done}/${total} סטים · ${pct}%</span>`;
+    document.getElementById("workoutStatus").innerHTML=`<span style="color:${w.color};font-size:14px;font-weight:bold">${w.label} — ${w.full}</span><br><span style="font-size:12px;color:#555;font-weight:bold">${done}/${total} סטים · ${pct}%</span>`;
     document.getElementById("workoutRingWrap").style.display="block";
-    const circ=2*Math.PI*17;
-    const arc=document.getElementById("workoutArc");
-    arc.style.strokeDasharray=`${(pct/100)*circ} ${circ}`;
-    arc.style.stroke=w.color;
+    const circ=2*Math.PI*18;
+    document.getElementById("workoutArc").style.strokeDasharray=`${(pct/100)*circ} ${circ}`;
+    document.getElementById("workoutArc").style.stroke=w.color;
     document.getElementById("workoutRingPct").textContent=pct+"%";
     document.getElementById("workoutRingPct").style.color=w.color;
-    document.getElementById("workoutBtns").innerHTML=`<button style="background:${w.color};color:white;flex:2;padding:9px 0;font-size:12px;border-radius:8px;border:none;cursor:pointer" onclick="goToWorkout()">המשך אימון</button><button class="btn-light" style="flex:1;border-radius:8px;margin-right:8px" onclick="endWorkout()">סיים</button>`;
+    document.getElementById("workoutBtns").innerHTML=`<button style="background:${w.color};color:white;flex:2;padding:12px 0;font-size:14px;font-weight:bold;border-radius:10px;border:none;cursor:pointer" onclick="goToWorkout()">המשך אימון</button><button class="btn-light" style="flex:1" onclick="endWorkout()">סיים</button>`;
   }
 }
 
@@ -706,44 +825,54 @@ function goToWorkout(){
   else{document.getElementById("wPick").style.display="block";document.getElementById("wLog").style.display="none";document.getElementById("wSum").style.display="none";}
 }
 
+// SUMMARY
 function openSummary(){
   const t=sumN(foodLog);
   const calPct=Math.min(100,Math.round((t.cal/DAILY.cal)*100));
   const protPct=Math.min(100,Math.round((t.protein/DAILY.protein)*100));
   const todayStr=new Date().toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long"});
-  const hasEst=foodLog.some(i=>i.estimated);
   const L=[];
   L.push(`📊 סיכום יומי — ${todayStr}`);
   L.push(`⚖️ משקל: ${todayWeight?todayWeight+' ק"ג':"לא נמדד"}`);
+  L.push(`💊 קריאטין: ${creatineDone?"✓ לקחתי":"לא סומן"}`);
   L.push("");
   L.push("🍽️ תזונה:");
   L.push(`• קלוריות: ${t.cal} / ${DAILY.cal} (${calPct}%)`);
   L.push(`• חלבון: ${t.protein}g / ${DAILY.protein}g (${protPct}%)`);
   L.push(`• פחמ׳: ${t.carbs}g | שומן: ${t.fat}g`);
-  L.push(`• נותר: ${Math.max(0,DAILY.cal-t.cal)} קל׳ | ${Math.max(0,DAILY.protein-t.protein)}g חלבון`);
-  if(hasEst)L.push("⚠️ חלק מהפריטים הוכנסו כהערכה");
+  L.push(`• נותר: ${Math.max(0,DAILY.cal-t.cal)} קל׳ | ${Math.max(0,DAILY.protein-t.protein)}g`);
+  if(foodLog.some(i=>i.estimated))L.push("⚠️ חלק מהפריטים הוכנסו כהערכה");
   if(foodLog.length){
-    L.push("");L.push("פירוט:");
-    const grp={};
-    foodLog.forEach(item=>{const food=foods.find(f=>f.id===item.foodId);if(!food)return;const n=calcN(food,item.grams);if(!grp[item.time])grp[item.time]=[];grp[item.time].push(`${food.name} ${food.unit==="יחידה"?item.grams+"יח׳":item.grams+"ג"}${item.estimated?" ⚠️":""} (${n.cal}קל׳, ${n.protein}g)`);});
-    Object.entries(grp).forEach(([t2,items])=>L.push(`[${t2}] ${items.join(", ")}`));
+    L.push("");
+    MEAL_TYPES.forEach(type=>{
+      const items=foodLog.filter(i=>i.mealType===type);
+      if(!items.length)return;
+      const mt=sumN(items);
+      L.push(`[${type}] ${mt.cal}קל׳ · ${mt.protein}g חלבון`);
+      items.forEach(item=>{const food=foods.find(f=>f.id===item.foodId);if(!food)return;const n=calcN(food,item.grams);L.push(`  • ${food.name} ${food.unit==="יחידה"?item.grams+"יח׳":item.grams+"ג"}${item.estimated?" ⚠️":""} (${n.cal}קל׳, ${n.protein}g)`);});
+    });
+    const noType=foodLog.filter(i=>!i.mealType||!MEAL_TYPES.includes(i.mealType));
+    if(noType.length){L.push("[ללא סיווג]");noType.forEach(item=>{const food=foods.find(f=>f.id===item.foodId);if(!food)return;const n=calcN(food,item.grams);L.push(`  • ${food.name} ${food.unit==="יחידה"?item.grams+"יח׳":item.grams+"ג"} (${n.cal}קל׳, ${n.protein}g)`);});}
   }
   L.push("");
   if(workout){
     const{done,total,pct}=getWStats();
     L.push(`💪 אימון ${workout.type} — ${WORKOUTS[workout.type].full}`);
     L.push(`• ${done}/${total} סטים (${pct}%)`);
-    workout.sets.forEach(ex=>{const d=ex.setData.filter(s=>s.done);if(!d.length)return;L.push(`• ${ex.name}: ${d.map(s=>`${s.weight?s.weight+'ק"ג':"גוף"}×${s.reps||"?"}`).join(", ")}`);});
-  } else if(freeWorkout){
+    workout.sets.forEach(ex=>{
+      const d=ex.setData.filter(s=>s.done);if(!d.length)return;
+      L.push(`• ${ex.name}: ${d.map(s=>`${s.weight?s.weight+'ק"ג':"גוף"}×${s.reps||"?"}`).join(", ")}`);
+      if(ex.note)L.push(`  📝 ${ex.note}`);
+    });
+  }else if(freeWorkout){
     const fw=freeWorkout;
-    L.push(`💪 ${fw.type}${fw.cal?` — ${fw.cal} קל׳`:""}${fw.hr?` | ${fw.hr} BPM`:""}${fw.time?` | ${fw.time} דק׳`:""}${fw.dist?` | ${fw.dist} ק"מ`:""}`);
+    L.push(`💪 ${fw.type}${fw.cal?` — ${fw.cal}קל׳`:""}${fw.hr?` | ${fw.hr}BPM`:""}${fw.time?` | ${fw.time}דק׳`:""}${fw.dist?` | ${fw.dist}ק"מ`:""}`);
     if(fw.wod)L.push(`• ${fw.wod}`);
-  } else{L.push("💪 אימון: לא תועד");}
+  }else{L.push("💪 אימון: לא תועד");}
   document.getElementById("summaryText").value=L.join("\n");
   document.getElementById("summaryModal").classList.add("open");
 }
 
-function closeSummary(e){if(e.target===document.getElementById("summaryModal"))document.getElementById("summaryModal").classList.remove("open");}
 function copySummary(){
   const text=document.getElementById("summaryText").value;
   if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>{document.getElementById("copyBtn").textContent="✓ הועתק!";setTimeout(()=>document.getElementById("copyBtn").textContent="העתק ללוח",2000);showToast("✓ הועתק!");});
@@ -761,7 +890,10 @@ function switchTab(id){
   }
 }
 
-function renderAll(){renderHeader();renderQuickMeals();renderLog();renderWeightHistory();renderWorkoutCard();renderFreeWorkoutSummary();}
+function renderAll(){
+  renderHeader();renderCreatine();renderQuickMeals();renderLogByMeal();
+  renderWeightHistory();renderWorkoutCard();renderFreeWorkoutDisplay();
+}
 
 loadAll();
 renderAll();
