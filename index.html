@@ -387,6 +387,11 @@ let foods=[],meals=[],foodLog=[],workout=null,freeWorkout=null,catFilter="הכל
 let todayWeight=null,weightHistory=[],creatineDone=false;
 let buildMealType="בוקר",buildItems=[],buildSearchQ="";
 let currentFT="קרוספיט";
+let inputModes={}; // foodId -> 'g' or 'u'
+function toggleInputMode(foodId){
+  inputModes[foodId]=inputModes[foodId]==='u'?'g':'u';
+  renderFoodList();renderBuildList();
+}
 const today=new Date().toDateString();
 
 function lsGet(k,fb){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb;}catch{return fb;}}
@@ -569,10 +574,20 @@ function renderBuildList(){
   document.getElementById("buildFoodList").innerHTML=filtered.map(food=>{
     const dot=CAT_COLORS[food.category]||"#aaa";
     const isCountable=UNIT_COUNTS[food.id]!==undefined;
+    const isUnit=food.unit==="יחידה";
+    const mode=inputModes[food.id]||(isUnit?'u':'g');
+    const showToggle=isCountable&&!isUnit;
+    const isUMode=mode==='u';
+    const ph=isUnit?"יח׳":isUMode?"יח׳":"ג";
+    const infoText=isUnit?"ליח׳":isUMode?`יח׳ (${UNIT_COUNTS[food.id]}ג/יח׳)`:"ל-100ג";
     return`<div style="display:flex;align-items:center;gap:7px;padding:8px 10px;background:#fff;border-radius:8px;margin-bottom:6px;border:1px solid #d0ccc4">
       <div style="width:7px;height:7px;border-radius:50%;background:${dot};flex-shrink:0"></div>
-      <div style="flex:1"><div style="font-size:13px;font-weight:bold;color:#1a1a1a">${food.name}</div><div style="font-size:11px;color:#555">${food.unit==="יחידה"?"ליח׳":isCountable?`יח׳=${UNIT_COUNTS[food.id]}ג`:"ל-100ג"}: ${food.cal}קל׳</div></div>
-      <input type="number" id="bgi_${food.id}" style="width:55px;text-align:center;padding:5px;font-size:12px" placeholder="${food.unit==="יחידה"?"יח׳":isCountable?"יח׳":"ג"}">
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:bold;color:#1a1a1a">${food.name}</div>
+        <div style="font-size:11px;color:#555">${infoText}: ${food.cal}קל׳</div>
+        ${showToggle?`<button onclick="toggleInputMode('${food.id}')" style="background:${isUMode?'#ff6b35':'#e8e4dc'};color:${isUMode?'white':'#444'};border:1.5px solid ${isUMode?'#ff6b35':'#c8c4bc'};border-radius:12px;padding:2px 8px;font-size:10px;cursor:pointer;font-weight:bold;margin-top:2px">${isUMode?'יח׳ ✓':'גרם / יח׳'}</button>`:''}
+      </div>
+      <input type="number" id="bgi_${food.id}" style="width:55px;text-align:center;padding:5px;font-size:12px" placeholder="${ph}">
       <button onclick="addToBuild('${food.id}')" style="background:#ff6b35;color:white;border-radius:7px;padding:5px 10px;font-size:15px;border:none;cursor:pointer;font-weight:bold">+</button>
     </div>`;
   }).join("");
@@ -581,7 +596,8 @@ function addToBuild(id){
   const inp=document.getElementById("bgi_"+id);if(!inp)return;
   let g=parseFloat(inp.value);if(!g||g<=0)return;
   const food=foods.find(f=>f.id===id);
-  if(food&&food.unit!=="יחידה"&&UNIT_COUNTS[id])g=g*UNIT_COUNTS[id];
+  const mode=inputModes[id]||(food&&food.unit==="יחידה"?'u':'g');
+  if(food&&food.unit!=="יחידה"&&UNIT_COUNTS[id]&&mode==='u')g=g*UNIT_COUNTS[id];
   buildItems=[...buildItems,{foodId:id,grams:g,id:Date.now()+Math.random()}];
   inp.value="";renderBuildSelected();showToast("✓ נוסף לארוחה");
 }
@@ -618,14 +634,21 @@ function renderFoodList(){
   document.getElementById("foodList").innerHTML=filtered.map(food=>{
     const dot=CAT_COLORS[food.category]||"#aaa";
     const isCountable=UNIT_COUNTS[food.id]!==undefined;
+    const isUnit=food.unit==="יחידה";
+    const mode=inputModes[food.id]||(isUnit?'u':'g');
+    const showToggle=isCountable&&!isUnit;
+    const isUMode=mode==='u';
+    const ph=isUnit?"יח׳":isUMode?"יח׳":"ג";
+    const infoText=isUnit?"ליח׳":isUMode?`יח׳ (${UNIT_COUNTS[food.id]}ג/יח׳)`:"ל-100ג";
     return`<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fff;border-radius:9px;margin-bottom:7px;border:1px solid #d0ccc4">
       <div style="width:8px;height:8px;border-radius:50%;background:${dot};flex-shrink:0"></div>
       <div style="flex:1">
         <div style="font-size:14px;font-weight:bold;color:#1a1a1a">${food.name}</div>
-        <div style="font-size:12px;color:#555">${food.unit==="יחידה"?"ליח׳":isCountable?`יח׳=${UNIT_COUNTS[food.id]}ג | ל-100ג`:"ל-100ג"}: ${food.cal}קל׳ · ${food.protein}g חלבון</div>
+        <div style="font-size:12px;color:#555">${infoText}: ${food.cal}קל׳ · ${food.protein}g חלבון</div>
+        ${showToggle?`<button onclick="toggleInputMode('${food.id}')" style="background:${isUMode?'#ff6b35':'#e8e4dc'};color:${isUMode?'white':'#444'};border:1.5px solid ${isUMode?'#ff6b35':'#c8c4bc'};border-radius:12px;padding:2px 9px;font-size:11px;cursor:pointer;font-weight:bold;margin-top:3px">${isUMode?'יח׳ ✓':'גרם / יח׳'}</button>`:''}
       </div>
       <div style="display:flex;flex-direction:column;gap:4px;align-items:center">
-        <input type="number" id="gi_${food.id}" style="width:55px;text-align:center;padding:5px;font-size:13px" placeholder="${food.unit==="יחידה"?"יח׳":isCountable?"יח׳":"ג"}" onkeydown="if(event.key==='Enter')addFoodToLog('${food.id}',false,'${mealType}')">
+        <input type="number" id="gi_${food.id}" style="width:55px;text-align:center;padding:5px;font-size:13px" placeholder="${ph}" onkeydown="if(event.key==='Enter')addFoodToLog('${food.id}',false,'${mealType}')">
         <div style="display:flex;gap:4px">
           <button onclick="addFoodToLog('${food.id}',false,'${mealType}')" style="background:#ff6b35;color:white;border-radius:7px;padding:5px 10px;font-size:15px;border:none;cursor:pointer;font-weight:bold">+</button>
           <button onclick="addFoodToLog('${food.id}',true,'${mealType}')" style="background:#fef3c7;color:#92400e;border-radius:7px;padding:4px 7px;font-size:11px;border:1.5px solid #fcd34d;cursor:pointer;font-weight:bold" title="הוסף כהערכה">⚠️</button>
@@ -638,7 +661,8 @@ function addFoodToLog(id,estimated,mealType){
   const inp=document.getElementById("gi_"+id);if(!inp)return;
   let g=parseFloat(inp.value);if(!g||g<=0)return;
   const food=foods.find(f=>f.id===id);
-  if(food&&food.unit!=="יחידה"&&UNIT_COUNTS[id])g=g*UNIT_COUNTS[id];
+  const mode=inputModes[id]||(food&&food.unit==="יחידה"?'u':'g');
+  if(food&&food.unit!=="יחידה"&&UNIT_COUNTS[id]&&mode==='u')g=g*UNIT_COUNTS[id];
   foodLog=[...foodLog,{foodId:id,grams:g,mealType:mealType||getMealTypeByTime(),time:nowStr(),id:Date.now(),estimated:estimated||false}];
   saveLog();inp.value="";renderAll();showToast(estimated?"⚠️ נוסף כהערכה":"✓ נוסף");
 }
